@@ -609,6 +609,7 @@
     { type: 'sofa3', name: '三人布藝梳化', cat: 'living', w: 2.05, d: 0.86, h: 0.78, color: '#e6dfd3', icon: '🛋️' },
     { type: 'lsofa', name: 'L型貴妃梳化', cat: 'living', w: 2.20, d: 1.45, h: 0.78, color: '#e0d8cc', icon: '🛋️' },
     { type: 'coffeetable', name: '雲石茶几', cat: 'living', w: 1.05, d: 0.55, h: 0.38, color: '#ece9e2', icon: '☕' },
+    { type: 'tvfeaturewall', name: '一體化雲石滲光電視展示牆', cat: 'living', w: 3.76, d: 0.42, h: 2.76, color: '#cfa87a', icon: '✨' },
     { type: 'tvconsole', name: '懸浮電視櫃+65"TV', cat: 'living', w: 1.95, d: 0.38, h: 1.55, color: '#cfa87a', icon: '📺' },
     { type: 'diningtable', name: '四人橡木餐枱', cat: 'living', w: 1.25, d: 0.78, h: 0.75, color: '#cfa87a', icon: '🍽️' },
     { type: 'shoecabinet', name: '玄關到頂鞋櫃', cat: 'living', w: 1.15, d: 0.36, h: 2.35, color: '#ebe5db', icon: '🚪' },
@@ -651,15 +652,17 @@
       };
     };
     return [
-      // LIV/DIN (x: 0..2.6, z: 0..5.75)
-      mk('rug', 1.32, 1.48, 90, { w: 2.18, d: 1.62 }),
-      mk('sofa3', 0.46, 1.48, 90, { w: 2.04, d: 0.86 }), // Along left wall facing TV on right shear wall
-      mk('coffeetable', 1.38, 1.48, 90, { w: 1.02, d: 0.48 }),
-      mk('tvconsole', 2.38, 1.08, -90, { w: 1.85, d: 0.36 }), // Against 395mm structural wall!
-      mk('plant', 0.30, 0.28, 0, { w: 0.44, d: 0.44, h: 1.58 }),
-      mk('floorlamp', 2.32, 0.24, 0, { w: 0.38, d: 0.38, h: 1.72 }),
-      // OSIM Massage Chair: angled smoothly toward the 39/F sea-view balcony & TV with clean wall clearance!
-      mk('massagechair', 0.72, 3.30, 160, { w: 0.78, d: 1.28, h: 1.14 }),
+      // LIV/DIN (x: 0..2.6, z: 0..5.75) — SWAPPED LUXURY FEATURE WALL LAYOUT!
+      // Left 3.875m Long Wall: Full-length Integrated Carrara Marble + Cove LED + Mid Sculptural Cabinet + Upper Lit Glass Display Wall!
+      mk('tvfeaturewall', 0.21, 1.95, 90, { w: 3.76, d: 0.42, h: 2.76 }),
+      // Right 2.125m Structural Wall: 3-Seat Sofa facing the Marble TV Feature Wall + Sea View on its right!
+      mk('rug', 1.38, 1.15, 90, { w: 2.08, d: 1.54 }),
+      mk('sofa3', 2.15, 1.15, -90, { w: 1.94, d: 0.84 }),
+      mk('coffeetable', 1.24, 1.15, -90, { w: 0.98, d: 0.48 }),
+      mk('plant', 0.68, 0.28, 0, { w: 0.42, d: 0.42, h: 1.56 }),
+      mk('floorlamp', 2.34, 0.22, 0, { w: 0.36, d: 0.36, h: 1.72 }),
+      // OSIM Massage Chair: angled toward 39/F Sea View & Marble TV Wall, keeping 1.0m corridor/kitchen walkway wide open!
+      mk('massagechair', 1.12, 3.12, 162, { w: 0.78, d: 1.28, h: 1.14 }),
       // Dining zone + 48-bottle low wine cooler tucked cleanly into bottom-right dining corner facing forward!
       mk('diningtable', 0.98, 4.92, 0, { w: 1.20, d: 0.75 }),
       mk('winecooler', 2.26, 5.44, 180, { w: 0.60, d: 0.57, h: 0.85 }),
@@ -674,20 +677,16 @@
       mk('bookshelf', 3.18, 1.48, 90, { w: 0.85, d: 0.30, h: 2.05 }),
 
       // BR (2050 x 2050mm): SMART ZERO-SEA-VIEW-BLOCKAGE GUEST LOFT & MASSIVE STORAGE SUITE!
-      // 1. Right wall: Semi-Loft Storage Bed (bed top 1.20m -> zero sea view blocked! 2.1 m3 drawers + suitcase bay underneath!)
       mk('loftstoragebed', 5.94, 1.03, 0, { w: 1.04, d: 1.98, h: 1.38 }),
-      // 2. Side Staircase Storage Drawers (3 deep step-drawers, clear of door swing at Z = 1.32..2.05!)
       mk('stairstorage', 5.23, 0.90, 0, { w: 0.38, d: 0.78, h: 1.02 }),
-      // 3. Under-Window Low Storage Bench (540mm high = flush with 550mm window sill -> 100% panoramic sea view!)
       mk('windowbench', 4.92, 0.28, 0, { w: 0.98, d: 0.48, h: 0.54 }),
-      // 4. Overhead Door-Bridge Suitcase Cabinet on back wall above bedroom door (Y = 2.16..2.80m -> zero floor/view loss!)
       mk('overheadcab', 4.92, 1.84, 180, { w: 0.98, d: 0.38, h: 0.64, y: 2.16 }),
 
       // MBR (x: 6.545..8.795, z: 0.545..3.0 + alcove 6.825..8.795, z: 3.0..3.6)
-      mk('baycushion', 7.67, 0.27, 0, { w: 2.20, d: 0.52, h: 0.12, y: 0.55 }), // Sitting right on the 545mm sea-view bay sill!
-      mk('queenbed', 7.72, 1.72, -90, { w: 1.54, d: 2.00 }), // Headboard against right structural wall, enjoying sea view!
+      mk('baycushion', 7.67, 0.27, 0, { w: 2.20, d: 0.52, h: 0.12, y: 0.55 }),
+      mk('queenbed', 7.72, 1.72, -90, { w: 1.54, d: 2.00 }),
       mk('nightstand', 8.52, 0.76, -90, { w: 0.40, d: 0.38 }),
-      mk('wardrobe', 7.80, 3.28, 180, { w: 1.86, d: 0.56, h: 2.55 }) // Fits into 1900x600 alcove!
+      mk('wardrobe', 7.80, 3.28, 180, { w: 1.86, d: 0.56, h: 2.55 })
     ];
   }
 
@@ -697,7 +696,7 @@
     wallColor: '#f4f1ea',
     timeOfDay: 'noon',
     wallMode: 'auto', // 'auto' | 'half' | 'full'
-    camMode: 'bird',  // 'bird' | 'living' | 'balcony' | 'master' | 'walk' | 'plan2d'
+    camMode: 'bird',  // 'bird' | 'living' | 'balcony' | 'br' | 'master' | 'walk' | 'plan2d'
     openStudy: false,
     openKitchen: false,
     mergeMaster: false,
@@ -712,8 +711,8 @@
       {
         id: 'c_welcome',
         author: '屋主 (39/F A室)',
-        room: '高架儲物房',
-        body: '歡迎大家入嚟 3D 睇下我地日出康城海瑅灣 I 39/F 新居設計！特別想問下單人房呢個「半高架海景儲物床 + 樓梯櫃 + 窗邊矮卡座」（唔檔跨灣大橋海景）同埋客廳 OSIM + 48支酒櫃擺位點睇？',
+        room: '客飯廳',
+        body: '歡迎大家睇下我地日出康城海瑅灣 I 39/F 新居設計！客廳長牆改做 3.76 米一體化雲石滲光電視牆（上排玻璃 display 格＋中段層次飾物櫃），配 OSIM、48支酒櫃，單人房做唔檔海景嘅半高架儲物床，大家比啲意見！',
         time: '置頂說明'
       }
     ],
@@ -744,7 +743,7 @@
 
   if (!decodeShareHash()) {
     try {
-      const saved = localStorage.getItem('lamirabelle_39f_design_v2');
+      const saved = localStorage.getItem('lamirabelle_39f_design_v3');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -2309,6 +2308,167 @@
         }
         break;
       }
+      case 'tvfeaturewall': {
+        // BESPOKE 3.76m FULL-LENGTH INTEGRATED MARBLE FEATURE TV & GLASS DISPLAY WALL!
+        // Local +X = toward Balcony (TV Marble Feature Zone, lx in [-0.04*w .. +0.50*w])
+        // Local -X = toward Dining  (Stepped Sideboard + Illuminated Niche + Sculptural Mid Cabinet, lx in [-0.50*w .. -0.04*w])
+        // Local +Z = Front facing into Living/Dining Room
+        const marble = [0.96, 0.95, 0.93];
+        const bronze = [0.22, 0.19, 0.17];
+        const champagne = [0.78, 0.68, 0.54];
+        const creamDoor = [0.91, 0.88, 0.83];
+        const warmLed = [1.0, 0.84, 0.54];
+        const ledGlow = state.timeOfDay === 'night' ? 0.95 : (state.timeOfDay === 'sunset' ? 0.68 : 0.45);
+        const showUpper = state.wallMode !== 'half';
+
+        // -----------------------------------------------------------------
+        // A. CONTINUOUS LAYERED LOWER CONSOLE -> DINING SIDEBOARD FLOW
+        // -----------------------------------------------------------------
+        // 1. Floating Low TV Console (Balcony/TV side, lx: -0.04w .. +0.50w, Y: 0.16..0.46)
+        const tvZoneW = w * 0.54;
+        const tvCx = w * 0.23;
+        pushLocalPart(item, tvCx, 0.31, 0.02, tvZoneW, 0.30, d * 0.92, { color: col, tex: TEXTURES.oak, roughness: 0.48 });
+        // Carrara marble console top slab (extends slightly into mid-zone for architectural continuity!)
+        pushLocalPart(item, tvCx - 0.08, 0.475, 0.03, tvZoneW + 0.18, 0.032, d * 0.96, { color: marble, tex: TEXTURES.marble, roughness: 0.22 });
+        // Warm floating under-console floor LED glow strip (滲光效果!)
+        pushLocalPart(item, tvCx, 0.148, -0.02, tvZoneW * 0.94, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // Fluted drawer rhythm on TV console front
+        for (let i = 0; i < 4; i++) {
+          const dx = (tvCx - tvZoneW * 0.5) + (i + 0.5) * (tvZoneW / 4);
+          pushLocalPart(item, dx, 0.31, d * 0.48, (tvZoneW / 4) - 0.024, 0.24, 0.014, { color: shadeRgb(col, 0.94), tex: TEXTURES.oak, roughness: 0.5 });
+          pushLocalPart(item, dx, 0.40, d * 0.495, 0.14, 0.014, 0.014, { color: champagne, roughness: 0.25 });
+        }
+
+        // 2. Stepped-Up Dining Sideboard / Serving Credenza (Dining side, lx: -0.50w .. -0.04w, Y: 0.16..0.78)
+        const dinZoneW = w * 0.46;
+        const dinCx = -w * 0.27;
+        pushLocalPart(item, dinCx, 0.47, 0.02, dinZoneW, 0.62, d * 0.92, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.52 });
+        // Carrara marble sideboard countertop (Y = 0.78..0.815)
+        pushLocalPart(item, dinCx, 0.798, 0.03, dinZoneW + 0.02, 0.036, d * 0.96, { color: marble, tex: TEXTURES.marble, roughness: 0.20 });
+        // Continuous floating floor LED cove strip under dining sideboard
+        pushLocalPart(item, dinCx, 0.148, -0.02, dinZoneW * 0.92, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // 3 refined vertical cabinet doors with bronze shadow-gap trim
+        for (let i = 0; i < 3; i++) {
+          const dx = (dinCx - dinZoneW * 0.5) + (i + 0.5) * (dinZoneW / 3);
+          pushLocalPart(item, dx, 0.47, d * 0.48, (dinZoneW / 3) - 0.022, 0.56, 0.014, { color: shadeRgb(creamDoor, 0.98), roughness: 0.48 });
+          pushLocalPart(item, dx + (dinZoneW / 6) - 0.05, 0.62, d * 0.495, 0.014, 0.18, 0.016, { color: champagne, roughness: 0.22 });
+        }
+
+        if (!showUpper) break;
+
+        // -----------------------------------------------------------------
+        // B. TV ZONE: FLOATING CARRARA MARBLE FEATURE WALL + PERIMETER COVE LED + FLUTED WOOD BACKING
+        // -----------------------------------------------------------------
+        // Recessed dark fluted walnut/oak slat architectural backing panel behind marble (Y: 0.49..2.02)
+        pushLocalPart(item, tvCx, 1.255, -d * 0.36, tvZoneW, 1.53, 0.04, { color: shadeRgb(col, 0.58), tex: TEXTURES.walnut, roughness: 0.65 });
+        // Vertical architectural flutes along the left & right recessed borders
+        for (const sideX of [tvCx - tvZoneW * 0.47, tvCx - tvZoneW * 0.43, tvCx + tvZoneW * 0.43, tvCx + tvZoneW * 0.47]) {
+          pushLocalPart(item, sideX, 1.255, -d * 0.30, 0.024, 1.52, 0.045, { color: shadeRgb(col, 0.72), tex: TEXTURES.oak, roughness: 0.55 });
+        }
+        // Floating Bookmatched Carrara White Marble Feature Slab (proud of backing for dramatic floating shadow!)
+        const marbW = tvZoneW * 0.84;
+        const marbH = 1.42;
+        const marbCy = 1.26;
+        pushLocalPart(item, tvCx, marbCy, -d * 0.22, marbW, marbH, 0.06, { color: marble, tex: TEXTURES.marble, roughness: 0.18 });
+        // Perimeter Warm 3000K Hidden LED Cove Lighting Halo around all 4 edges of the Marble Feature Wall!
+        pushLocalPart(item, tvCx - marbW * 0.505, marbCy, -d * 0.27, 0.024, marbH * 0.98, 0.026, { color: warmLed, emissive: ledGlow, castShadow: false });
+        pushLocalPart(item, tvCx + marbW * 0.505, marbCy, -d * 0.27, 0.024, marbH * 0.98, 0.026, { color: warmLed, emissive: ledGlow, castShadow: false });
+        pushLocalPart(item, tvCx, marbCy + marbH * 0.505, -d * 0.27, marbW * 0.98, 0.024, 0.026, { color: warmLed, emissive: ledGlow, castShadow: false });
+        pushLocalPart(item, tvCx, marbCy - marbH * 0.505, -d * 0.27, marbW * 0.98, 0.024, 0.026, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // 65" Ultra-Slim OLED TV mounted cleanly on the floating marble slab!
+        const tvW = Math.min(marbW * 0.82, 1.44), tvH = tvW * 0.56;
+        pushLocalPart(item, tvCx, 1.24, -d * 0.14, tvW, tvH, 0.036, { color: [0.07, 0.08, 0.10], roughness: 0.14 });
+        pushLocalPart(item, tvCx, 1.24, -d * 0.118, tvW - 0.035, tvH - 0.035, 0.008, {
+          color: state.timeOfDay === 'night' ? [0.16, 0.23, 0.34] : [0.11, 0.13, 0.16],
+          roughness: 0.08, emissive: state.timeOfDay === 'night' ? 0.30 : 0.04
+        });
+        // Minimalist ceramic art vase on TV console edge
+        pushLocalPart(item, tvCx - tvZoneW * 0.38, 0.59, 0.06, 0.11, 0.21, 0.11, { color: [0.82, 0.78, 0.72], cyl: true, roughness: 0.35 });
+
+        // -----------------------------------------------------------------
+        // C. DINING EXTENSION: ILLUMINATED MARBLE NICHE + SCULPTURAL MID-LEVEL CABINET (中間櫃!)
+        //    Asymmetric open/closed rhythm so it feels bespoke & airy, NOT boxy "硬賓賓"!
+        // -----------------------------------------------------------------
+        // 1. Open Illuminated Marble Backsplash Niche (Y: 0.81..1.24)
+        pushLocalPart(item, dinCx, 1.03, -d * 0.34, dinZoneW, 0.44, 0.035, { color: marble, tex: TEXTURES.marble, roughness: 0.22 });
+        // Under-mid-cabinet warm task LED light washing down onto the marble sideboard!
+        pushLocalPart(item, dinCx, 1.21, -0.02, dinZoneW * 0.90, 0.018, 0.045, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // Curated serving decor in the niche (coffee/wine decanter + sculptural bowl)
+        pushLocalPart(item, dinCx + 0.34, 0.91, 0.05, 0.13, 0.19, 0.13, { color: [0.22, 0.20, 0.18], cyl: true, roughness: 0.25 });
+        pushLocalPart(item, dinCx - 0.26, 0.87, 0.06, 0.22, 0.10, 0.14, { color: champagne, roughness: 0.3 });
+
+        // 2. Sculptural Mid-Level Feature Cabinet (中間櫃, Y: 1.23..1.98)
+        //    Right half (closer to TV): Lit Bronze-Glass Display Vitrine (2 shelves!)
+        //    Left half (closer to Dining): Fluted Oak Closed Cabinet + Recessed Open Accent Slot
+        const midH = 0.75, midCy = 1.605;
+        const vitW = dinZoneW * 0.48;
+        const vitCx = dinCx + dinZoneW * 0.25;
+        const closedW = dinZoneW * 0.48;
+        const closedCx = dinCx - dinZoneW * 0.25;
+
+        // Right Mid-Vitrine (Illuminated Glass Display Cabinet with 2 floating oak shelves)
+        pushLocalPart(item, vitCx, midCy, -d * 0.32, vitW, midH, 0.03, { color: shadeRgb(col, 0.62), tex: TEXTURES.walnut, roughness: 0.6 });
+        pushLocalPart(item, vitCx, midCy + midH * 0.47, 0.0, vitW, 0.035, d * 0.78, { color: bronze, roughness: 0.35 });
+        pushLocalPart(item, vitCx, midCy - midH * 0.47, 0.0, vitW, 0.035, d * 0.78, { color: bronze, roughness: 0.35 });
+        pushLocalPart(item, vitCx - vitW * 0.48, midCy, 0.0, 0.03, midH, d * 0.78, { color: bronze, roughness: 0.35 });
+        pushLocalPart(item, vitCx + vitW * 0.48, midCy, 0.0, 0.03, midH, d * 0.78, { color: bronze, roughness: 0.35 });
+        // Mid shelf + warm vertical LED light strips inside vitrine
+        pushLocalPart(item, vitCx, midCy, -0.01, vitW - 0.05, 0.024, d * 0.68, { color: col, tex: TEXTURES.oak, roughness: 0.45 });
+        pushLocalPart(item, vitCx - vitW * 0.43, midCy, -0.08, 0.018, midH * 0.88, 0.02, { color: warmLed, emissive: ledGlow, castShadow: false });
+        pushLocalPart(item, vitCx + vitW * 0.43, midCy, -0.08, 0.018, midH * 0.88, 0.02, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // Curated wine glasses / sculptural vessels displayed on the 2 vitrine shelves
+        pushLocalPart(item, vitCx - 0.14, midCy + 0.12, 0.0, 0.09, 0.19, 0.09, { color: [0.88, 0.84, 0.76], cyl: true, roughness: 0.28 });
+        pushLocalPart(item, vitCx + 0.12, midCy - 0.21, 0.0, 0.12, 0.22, 0.12, { color: [0.68, 0.56, 0.44], cyl: true, roughness: 0.35 });
+        // Smoky bronze glass vitrine door
+        pushLocalPart(item, vitCx, midCy, d * 0.38, vitW - 0.05, midH - 0.05, 0.012, { color: [0.34, 0.29, 0.25], alpha: 0.26, glass: true });
+
+        // Left Mid-Cabinet (Stepped Fluted Oak Door + Recessed Asymmetric Open Shelf Box for designer depth!)
+        pushLocalPart(item, closedCx, midCy + 0.11, 0.0, closedW, midH * 0.68, d * 0.80, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.5 });
+        // Vertical fluted wood slats accent on closed cabinet front
+        for (let fi = -3; fi <= 3; fi++) {
+          pushLocalPart(item, closedCx + fi * (closedW * 0.12), midCy + 0.11, d * 0.405, 0.022, midH * 0.64, 0.016, { color: col, tex: TEXTURES.oak, roughness: 0.5 });
+        }
+        // Lower open display shelf pocket tucked cleanly beneath closed door (creates chic push-pull layering!)
+        pushLocalPart(item, closedCx, midCy - midH * 0.34, -0.02, closedW, 0.22, d * 0.72, { color: shadeRgb(col, 0.68), tex: TEXTURES.oak, roughness: 0.55 });
+        pushLocalPart(item, closedCx, midCy - midH * 0.46, 0.0, closedW, 0.028, d * 0.78, { color: col, tex: TEXTURES.oak });
+        pushLocalPart(item, closedCx, midCy - midH * 0.23, 0.02, closedW * 0.86, 0.016, 0.03, { color: warmLed, emissive: ledGlow, castShadow: false });
+
+        // -----------------------------------------------------------------
+        // D. CONTINUOUS UPPER ROW OF LIT GLASS DISPLAY CUBBIES (上面一格格滲光玻璃 Display 櫃!)
+        //    Spans the ENTIRE 3.76m length (Y: 2.02..2.74) with 6 museum-lit bronze glass cubbies!
+        // -----------------------------------------------------------------
+        const upY1 = 2.02, upY2 = Math.min(h, 2.74);
+        const upH = upY2 - upY1, upCy = (upY1 + upY2) * 0.5;
+        const upD = d * 0.82;
+        // Back walnut wood panel + top/bottom bronze-trimmed carcass
+        pushLocalPart(item, 0, upCy, -d * 0.34, w, upH, 0.03, { color: shadeRgb(col, 0.65), tex: TEXTURES.walnut, roughness: 0.6 });
+        pushLocalPart(item, 0, upY1 + 0.018, 0.0, w, 0.036, upD, { color: bronze, roughness: 0.35 });
+        pushLocalPart(item, 0, upY2 - 0.018, 0.0, w, 0.036, upD, { color: bronze, roughness: 0.35 });
+        // Warm recessed downward cove LED under the entire upper display bridge!
+        pushLocalPart(item, 0, upY1 - 0.008, -0.04, w * 0.96, 0.016, 0.04, { color: warmLed, emissive: ledGlow, castShadow: false });
+
+        // 6 Individual Lit Glass Display Cubbies ("一格格玻璃 Display 櫃")
+        const cubbies = 6;
+        const cubbyW = w / cubbies;
+        for (let cIdx = 0; cIdx <= cubbies; cIdx++) {
+          const divX = -w * 0.5 + cIdx * cubbyW;
+          pushLocalPart(item, divX, upCy, 0.0, 0.028, upH, upD, { color: bronze, roughness: 0.32 });
+        }
+        for (let cIdx = 0; cIdx < cubbies; cIdx++) {
+          const cx = -w * 0.5 + (cIdx + 0.5) * cubbyW;
+          // Internal horizontal oak shelf inside each cubby (splits into crisp grid!)
+          pushLocalPart(item, cx, upCy - 0.02, -0.02, cubbyW - 0.04, 0.022, upD * 0.80, { color: col, tex: TEXTURES.oak, roughness: 0.48 });
+          // Warm museum LED light bar at top of EVERY cubby!
+          pushLocalPart(item, cx, upY2 - 0.046, 0.02, cubbyW * 0.78, 0.016, 0.03, { color: warmLed, emissive: ledGlow, castShadow: false });
+          // Curated minimalist collectibles / vases / art pieces inside each lit glass cubby
+          const artCol = cIdx % 3 === 0 ? [0.88, 0.85, 0.80] : (cIdx % 3 === 1 ? [0.76, 0.66, 0.52] : [0.46, 0.54, 0.60]);
+          pushLocalPart(item, cx - 0.08, upY1 + 0.14, 0.0, 0.09, 0.20, 0.09, { color: artCol, cyl: true, roughness: 0.3 });
+          pushLocalPart(item, cx + 0.10, upCy + 0.11, 0.0, 0.11, 0.18, 0.08, { color: shadeRgb(artCol, 0.88), roughness: 0.4 });
+          // Slim bronze-framed smoky tinted glass display door on each cubby
+          pushLocalPart(item, cx, upCy, upD * 0.5, cubbyW - 0.036, upH - 0.04, 0.012, { color: [0.36, 0.31, 0.27], alpha: 0.24, glass: true });
+        }
+        break;
+      }
     }
   }
 
@@ -2928,7 +3088,8 @@
     if (mode === 'bird') {
       cam.tTarget = [3.95, 0.75, 2.25]; cam.tYaw = 0.28; cam.tPitch = 0.76; cam.tDist = 13.4;
     } else if (mode === 'living') {
-      cam.tTarget = [1.32, 0.95, 1.15]; cam.tYaw = 0.14; cam.tPitch = 0.20; cam.tDist = 3.65;
+      // Positioned cleanly in Living/Dining spine framing the entire 3.76m Integrated Marble Feature TV & Lit Glass Display Wall + Balcony Sea View!
+      cam.tTarget = [0.42, 1.32, 1.72]; cam.tYaw = 0.80; cam.tPitch = 0.06; cam.tDist = 2.55;
     } else if (mode === 'balcony') {
       // Positioned cleanly inside the Living Room looking through the sliding glass doors over the Balcony & 39/F Sea View!
       cam.tTarget = [1.22, 1.18, -1.85]; cam.tYaw = 0.02; cam.tPitch = 0.09; cam.tDist = 3.25;
@@ -3299,7 +3460,7 @@
       mergeMaster: state.mergeMaster, useShower: state.useShower,
       items: state.items, comments: state.comments
     };
-    try { localStorage.setItem('lamirabelle_39f_design_v2', JSON.stringify(payload)); } catch (e) {}
+    try { localStorage.setItem('lamirabelle_39f_design_v3', JSON.stringify(payload)); } catch (e) {}
   }
 
   document.getElementById('btn-save-local').addEventListener('click', () => {
