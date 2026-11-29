@@ -612,7 +612,7 @@
     { type: 'coffeetable', name: '雲石茶几', cat: 'living', w: 1.05, d: 0.55, h: 0.38, color: '#ece9e2', icon: '☕' },
     { type: 'tvfeaturewall', name: '一體化雲石滲光電視展示牆', cat: 'living', w: 3.76, d: 0.42, h: 2.76, color: '#cfa87a', icon: '✨' },
     { type: 'tvconsole', name: '懸浮電視櫃+65"TV', cat: 'living', w: 1.95, d: 0.38, h: 1.55, color: '#cfa87a', icon: '📺' },
-    { type: 'diningtable', name: '現成四人餐枱', cat: 'living', w: 0.95, d: 0.75, h: 0.75, color: '#cfa87a', icon: '🍽️' },
+    { type: 'diningtable', name: '現成餐枱', cat: 'living', w: 0.95, d: 0.75, h: 0.75, color: '#cfa87a', icon: '🍽️' },
     { type: 'shoecabinet', name: '玄關到頂鞋櫃', cat: 'living', w: 1.15, d: 0.36, h: 2.35, color: '#ebe5db', icon: '🚪' },
     { type: 'rug', name: '手工編織地氈', cat: 'living', w: 2.10, d: 1.50, h: 0.02, color: '#d8cfc2', icon: '🧶' },
     { type: 'armchair', name: '北歐休閒單椅', cat: 'living', w: 0.72, d: 0.74, h: 0.78, color: '#b58d67', icon: '🪑' },
@@ -1996,21 +1996,13 @@
         break;
       }
       case 'diningtable': {
-        // Tabletop
+        // Clean minimalist tabletop (no chairs)
         pushLocalPart(item, 0, h - 0.025, 0, w, 0.048, d, { color: col, tex: TEXTURES.oak, roughness: 0.45 });
         // 4 Tapered legs
         for (const lx of [-w*0.42, w*0.42]) {
           for (const lz of [-d*0.38, d*0.38]) {
             pushLocalPart(item, lx, (h-0.05)*0.5, lz, 0.055, h-0.05, 0.055, { color: darkCol, cyl: true });
           }
-        }
-        // 4 Sculpted Dining Chairs tucked cleanly around table
-        const cPos = [[-w*0.24, -d*0.62, 0], [w*0.24, -d*0.62, 0], [-w*0.24, d*0.62, Math.PI], [w*0.24, d*0.62, Math.PI]];
-        for (const [cx, cz, cr] of cPos) {
-          pushLocalPart(item, cx, 0.44, cz, 0.42, 0.05, 0.40, { color: [0.88, 0.85, 0.79], tex: TEXTURES.fabric, roughness: 0.85 });
-          pushLocalPart(item, cx, 0.22, cz, 0.36, 0.42, 0.04, { color: wood, extraRot: cr });
-          const bOff = cz < 0 ? -0.18 : 0.18;
-          pushLocalPart(item, cx, 0.65, cz + bOff, 0.42, 0.38, 0.045, { color: col, tex: TEXTURES.oak, roughness: 0.5 });
         }
         break;
       }
