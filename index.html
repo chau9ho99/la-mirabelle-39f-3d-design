@@ -606,6 +606,7 @@
 
   // Furniture Catalog
   const CATALOG = [
+    { type: 'sofa2', name: '兩座位布藝梳化', cat: 'living', w: 1.45, d: 0.84, h: 0.78, color: '#e6dfd3', icon: '🛋️' },
     { type: 'sofa3', name: '三人布藝梳化', cat: 'living', w: 2.05, d: 0.86, h: 0.78, color: '#e6dfd3', icon: '🛋️' },
     { type: 'lsofa', name: 'L型貴妃梳化', cat: 'living', w: 2.20, d: 1.45, h: 0.78, color: '#e0d8cc', icon: '🛋️' },
     { type: 'coffeetable', name: '雲石茶几', cat: 'living', w: 1.05, d: 0.55, h: 0.38, color: '#ece9e2', icon: '☕' },
@@ -652,20 +653,20 @@
       };
     };
     return [
-      // LIV/DIN (x: 0..2.6, z: 0..5.75) — SWAPPED LUXURY FEATURE WALL LAYOUT!
+      // LIV/DIN (x: 0..2.6, z: 0..5.75) — MILLIMETER-PERFECT 1450mm SOFA + 600mm WINE COOLER ON 2125mm RIGHT WALL!
       // Left 3.875m Long Wall: Full-length Integrated Carrara Marble + Cove LED + Mid Sculptural Cabinet + Upper Lit Glass Display Wall!
       mk('tvfeaturewall', 0.21, 1.95, 90, { w: 3.76, d: 0.42, h: 2.76 }),
-      // Right 2.125m Structural Wall: 3-Seat Sofa facing the Marble TV Feature Wall + Sea View on its right!
-      mk('rug', 1.38, 1.15, 90, { w: 2.08, d: 1.54 }),
-      mk('sofa3', 2.15, 1.15, -90, { w: 1.94, d: 0.84 }),
-      mk('coffeetable', 1.24, 1.15, -90, { w: 0.98, d: 0.48 }),
+      // Right 2.125m Structural Wall: 1450mm 2-Seat Sofa (balcony end) + 600mm 48-Bottle Wine Cooler (corridor end, doubles as wine side table!)
+      mk('rug', 1.38, 1.06, 90, { w: 1.96, d: 1.52 }),
+      mk('sofa2', 2.16, 0.78, -90, { w: 1.45, d: 0.84 }),
+      mk('winecooler', 2.30, 1.82, -90, { w: 0.60, d: 0.57, h: 0.85 }),
+      mk('coffeetable', 1.24, 0.90, -90, { w: 0.96, d: 0.48 }),
       mk('plant', 0.68, 0.28, 0, { w: 0.42, d: 0.42, h: 1.56 }),
-      mk('floorlamp', 2.34, 0.22, 0, { w: 0.36, d: 0.36, h: 1.72 }),
       // OSIM Massage Chair: angled toward 39/F Sea View & Marble TV Wall, keeping 1.0m corridor/kitchen walkway wide open!
       mk('massagechair', 1.12, 3.12, 162, { w: 0.78, d: 1.28, h: 1.14 }),
-      // Dining zone + 48-bottle low wine cooler tucked cleanly into bottom-right dining corner facing forward!
-      mk('diningtable', 0.98, 4.92, 0, { w: 1.20, d: 0.75 }),
-      mk('winecooler', 2.26, 5.44, 180, { w: 0.60, d: 0.57, h: 0.85 }),
+      // Spacious Dining zone (now wide open with Wine Cooler moved beside Sofa!) + Floor Lamp in dining corner
+      mk('diningtable', 1.24, 4.92, 0, { w: 1.20, d: 0.75 }),
+      mk('floorlamp', 2.34, 5.46, 0, { w: 0.36, d: 0.36, h: 1.72 }),
       mk('shoecabinet', -0.58, 4.46, 0, { w: 1.08, d: 0.36, h: 2.35 }), // Foyer shoe cabinet!
 
       // BALCONY (x: 0..2.25, z: -1.28..0)
@@ -743,7 +744,7 @@
 
   if (!decodeShareHash()) {
     try {
-      const saved = localStorage.getItem('lamirabelle_39f_design_v3');
+      const saved = localStorage.getItem('lamirabelle_39f_design_v4');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -1939,11 +1940,13 @@
     const w = item.w, d = item.d, h = item.h;
 
     switch (item.type) {
+      case 'sofa2':
       case 'sofa3':
       case 'lsofa': {
         const seatH = h * 0.46;
-        const armW = Math.min(0.16, w * 0.09);
+        const armW = Math.min(0.15, w * 0.095);
         const backD = Math.min(0.20, d * 0.24);
+        const seats = (item.type === 'sofa2' || (item.type !== 'lsofa' && w < 1.68)) ? 2 : 3;
         // Legs
         for (const lx of [-w*0.44, w*0.44]) {
           for (const lz of [-d*0.40, d*0.40]) {
@@ -1958,15 +1961,15 @@
         // Armrests
         pushLocalPart(item, -w*0.5 + armW*0.5, h*0.40, item.type === 'lsofa' ? -d*0.18 : 0, armW, h*0.52, d*(item.type==='lsofa'?0.62:0.96), { color: col, tex: TEXTURES.fabric, roughness: 0.9 });
         pushLocalPart(item,  w*0.5 - armW*0.5, h*0.40, item.type === 'lsofa' ? -d*0.18 : 0, armW, h*0.52, d*(item.type==='lsofa'?0.62:0.96), { color: col, tex: TEXTURES.fabric, roughness: 0.9 });
-        // 3 Seat cushions
-        const cw = (w - armW*2 - 0.04) / 3;
-        for (let i = -1; i <= 1; i++) {
-          const isChaise = item.type === 'lsofa' && i === 1;
+        // 2 or 3 Plush Seat Cushions + Throw Pillows
+        const cw = (w - armW*2 - 0.03) / seats;
+        for (let idx = 0; idx < seats; idx++) {
+          const cx = -((seats - 1) * 0.5) * (cw + 0.012) + idx * (cw + 0.012);
+          const isChaise = item.type === 'lsofa' && idx === seats - 1;
           const cd = isChaise ? d * 0.88 : (d * (item.type === 'lsofa' ? 0.56 : 0.78));
           const cz = isChaise ? d * 0.04 : (item.type === 'lsofa' ? -d*0.14 : backD*0.4);
-          pushLocalPart(item, i * (cw + 0.015), seatH - 0.02, cz, cw, 0.16, cd, { color: shadeRgb(col, 1.04), tex: TEXTURES.fabric, roughness: 0.92 });
-          // Throw pillow
-          pushLocalPart(item, i * (cw + 0.015), seatH + 0.22, bz + backD*0.65, cw*0.86, 0.34, 0.12, { color: i === 0 ? [0.76, 0.65, 0.54] : shadeRgb(col, 0.94), tex: TEXTURES.fabric, roughness: 0.92 });
+          pushLocalPart(item, cx, seatH - 0.02, cz, cw, 0.16, cd, { color: shadeRgb(col, 1.04), tex: TEXTURES.fabric, roughness: 0.92 });
+          pushLocalPart(item, cx, seatH + 0.22, bz + backD*0.65, cw*0.84, 0.34, 0.12, { color: idx === 0 ? [0.76, 0.65, 0.54] : shadeRgb(col, 0.94), tex: TEXTURES.fabric, roughness: 0.92 });
         }
         break;
       }
@@ -3460,7 +3463,7 @@
       mergeMaster: state.mergeMaster, useShower: state.useShower,
       items: state.items, comments: state.comments
     };
-    try { localStorage.setItem('lamirabelle_39f_design_v3', JSON.stringify(payload)); } catch (e) {}
+    try { localStorage.setItem('lamirabelle_39f_design_v4', JSON.stringify(payload)); } catch (e) {}
   }
 
   document.getElementById('btn-save-local').addEventListener('click', () => {
