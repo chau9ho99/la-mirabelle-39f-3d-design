@@ -718,15 +718,19 @@
       };
     };
     return [
-      // LIV/DIN: Completely unobstructed 3.76m Marble Feature TV & Glass Display Wall + Coastal Salon!
+      // LIV/DIN: 3.76m Integrated Marble Feature TV Wall with BUILT-IN RECESSED WINE COOLER SLOT (開窿嵌酒櫃!)
       mk('tvfeaturewall', 0.21, 1.95, 90, { w: 3.76, d: 0.42, h: 2.76, color: '#bfa07a' }),
-      mk('rug', 1.38, 1.15, 90, { w: 2.15, d: 1.56, color: '#cfd8df' }),
-      mk('sofa2', 2.16, 0.78, -90, { w: 1.45, d: 0.84, color: '#d9e0e6' }),
-      mk('winecooler', 2.30, 1.82, -90, { w: 0.60, d: 0.57, h: 0.85, color: '#1f2329' }),
-      mk('coffeetable', 1.24, 0.90, -90, { w: 0.96, d: 0.48, color: '#f2f4f7' }),
+      // 48-Bottle Low Wine Cooler slid neatly into the 640x880mm under-counter cutout (protrudes ~170mm proud!)
+      mk('winecooler', 0.305, 3.01, 90, { w: 0.60, d: 0.57, h: 0.85, color: '#1f2329' }),
+      // Right 2.125m Structural Wall: 1450mm 2-Seat Sofa now DEAD-CENTER opposite the 65" OLED TV!
+      mk('rug', 1.38, 1.12, 90, { w: 2.10, d: 1.54, color: '#cfd8df' }),
+      mk('sofa2', 2.16, 1.12, -90, { w: 1.45, d: 0.84, color: '#d9e0e6' }),
+      mk('coffeetable', 1.24, 1.12, -90, { w: 0.96, d: 0.48, color: '#f2f4f7' }),
       mk('plant', 0.68, 0.28, 0, { w: 0.42, d: 0.42, h: 1.58 }),
-      // Ocean-Blue Sculptural Accent Armchair creating a boutique hotel conversation lounge!
-      mk('armchair', 1.18, 2.34, 148, { w: 0.72, d: 0.72, h: 0.78, color: '#2f4b5e' }),
+      // Sculptural side lamp beside sofa armrest (using freed right-wall space!)
+      mk('nightstand', 2.34, 0.18, -90, { name: '梳化邊几+暖燈', w: 0.36, d: 0.38, h: 0.82, color: '#bfa07a' }),
+      // Ocean-Blue Accent Armchair creating an airy boutique hotel salon!
+      mk('armchair', 1.34, 2.36, 152, { w: 0.72, d: 0.72, h: 0.78, color: '#2f4b5e' }),
       // Wide-open European Cafe Dining Zone (your 950x750 table + Marble Kitchen Bar right beside it!)
       mk('diningtable', 1.24, 4.78, 0, { w: 0.95, d: 0.75, color: '#bfa07a' }),
       mk('plant', 2.28, 5.44, 0, { w: 0.42, d: 0.42, h: 1.48 }),
@@ -784,8 +788,8 @@
   }
 
   const DRAFT_SUBTITLES = {
-    draftA: '屋主現有方案：日系暖木 · 獨立書房與梗廚 · 1450梳化+酒櫃 · 客廳OSIM',
-    draftB: '海景極致開揚版：拆書房變 39/F 海景 OSIM 放鬆閣＋半開放雲石吧檯＋企缸＋人字拼輕奢'
+    draftA: '屋主現有方案：日系暖木 · 獨立書房與梗廚 · 1450梳化+側邊酒櫃 · 客廳OSIM',
+    draftB: '海景開揚版：電視櫃底開窿嵌48支紅酒櫃＋1450梳化置中對電視＋開放海景OSIM閣＋雲石吧檯'
   };
 
   // Start on Draft B so the newly crafted designer free-flow concept opens immediately, while Draft A is 1 click away!
@@ -844,7 +848,7 @@
 
   if (!decodeShareHash()) {
     try {
-      const saved = localStorage.getItem('lamirabelle_39f_v6_' + state.activeDraft);
+      const saved = localStorage.getItem('lamirabelle_39f_v7_' + state.activeDraft);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -2434,20 +2438,47 @@
           pushLocalPart(item, dx, 0.40, d * 0.495, 0.14, 0.014, 0.014, { color: champagne, roughness: 0.25 });
         }
 
-        // 2. Stepped-Up Dining Sideboard / Serving Credenza (Dining side, lx: -0.50w .. -0.04w, Y: 0.16..0.78)
+        // 2. Stepped-Up Dining Sideboard / Serving Credenza (Dining side, lx: -0.50w .. -0.04w)
+        //    Auto-detects if the 48-bottle Wine Cooler is tucked into the cabinet and carves a bespoke 640x880mm recessed bay!
         const dinZoneW = w * 0.46;
         const dinCx = -w * 0.27;
-        pushLocalPart(item, dinCx, 0.47, 0.02, dinZoneW, 0.62, d * 0.92, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.52 });
-        // Carrara marble sideboard countertop (Y = 0.78..0.815)
-        pushLocalPart(item, dinCx, 0.798, 0.03, dinZoneW + 0.02, 0.036, d * 0.96, { color: marble, tex: TEXTURES.marble, roughness: 0.20 });
-        // Continuous floating floor LED cove strip under dining sideboard
-        pushLocalPart(item, dinCx, 0.148, -0.02, dinZoneW * 0.92, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
-        // 3 refined vertical cabinet doors with bronze shadow-gap trim
-        for (let i = 0; i < 3; i++) {
-          const dx = (dinCx - dinZoneW * 0.5) + (i + 0.5) * (dinZoneW / 3);
-          pushLocalPart(item, dx, 0.47, d * 0.48, (dinZoneW / 3) - 0.022, 0.56, 0.014, { color: shadeRgb(creamDoor, 0.98), roughness: 0.48 });
-          pushLocalPart(item, dx + (dinZoneW / 6) - 0.05, 0.62, d * 0.495, 0.014, 0.18, 0.016, { color: champagne, roughness: 0.22 });
+        const hasBuiltInWine = state.items.some(o => o.type === 'winecooler' && Math.abs(o.x - item.x) < 0.45 && Math.abs(o.z - item.z) < w * 0.52);
+        const sideTopY = hasBuiltInWine ? 0.885 : 0.78;
+        const sideMidY = (0.16 + sideTopY) * 0.5;
+        const sideBodyH = sideTopY - 0.16;
+
+        if (hasBuiltInWine) {
+          // Bespoke 3-bay sideboard with open floor-to-counter 640x885mm recessed Wine Cooler cutout in the center bay!
+          // Bay 1 (Right, closer to TV: lx -0.74 .. -0.15, width 0.59m)
+          const b1W = 0.59, b1Cx = -0.445;
+          pushLocalPart(item, b1Cx, sideMidY, 0.02, b1W, sideBodyH, d * 0.92, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.52 });
+          pushLocalPart(item, b1Cx, sideMidY, d * 0.48, b1W - 0.022, sideBodyH - 0.05, 0.014, { color: shadeRgb(creamDoor, 0.98), roughness: 0.48 });
+          pushLocalPart(item, b1Cx + b1W * 0.34, sideMidY + 0.14, d * 0.495, 0.014, 0.18, 0.016, { color: champagne, roughness: 0.22 });
+          pushLocalPart(item, b1Cx, 0.148, -0.02, b1W * 0.88, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
+
+          // Bay 2 (CENTER OPEN CUTOUT for 48-bottle Wine Cooler: lx -1.38 .. -0.74, width 640mm, floor-to-885mm!)
+          // Dark architectural liner cheeks + warm shadow LED strip directly above the wine cooler!
+          pushLocalPart(item, -0.745, sideTopY * 0.5, 0.02, 0.024, sideTopY, d * 0.94, { color: bronze, roughness: 0.4 });
+          pushLocalPart(item, -1.375, sideTopY * 0.5, 0.02, 0.024, sideTopY, d * 0.94, { color: bronze, roughness: 0.4 });
+          pushLocalPart(item, -1.06, sideTopY - 0.014, 0.10, 0.60, 0.016, 0.04, { color: warmLed, emissive: ledGlow, castShadow: false });
+
+          // Bay 3 (Left, dining end: lx -1.88 .. -1.38, width 0.50m)
+          const b3W = 0.50, b3Cx = -1.63;
+          pushLocalPart(item, b3Cx, sideMidY, 0.02, b3W, sideBodyH, d * 0.92, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.52 });
+          pushLocalPart(item, b3Cx, sideMidY, d * 0.48, b3W - 0.022, sideBodyH - 0.05, 0.014, { color: shadeRgb(creamDoor, 0.98), roughness: 0.48 });
+          pushLocalPart(item, b3Cx - b3W * 0.32, sideMidY + 0.14, d * 0.495, 0.014, 0.18, 0.016, { color: champagne, roughness: 0.22 });
+          pushLocalPart(item, b3Cx, 0.148, -0.02, b3W * 0.88, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
+        } else {
+          pushLocalPart(item, dinCx, sideMidY, 0.02, dinZoneW, sideBodyH, d * 0.92, { color: creamDoor, tex: TEXTURES.plaster, roughness: 0.52 });
+          pushLocalPart(item, dinCx, 0.148, -0.02, dinZoneW * 0.92, 0.018, 0.06, { color: warmLed, emissive: ledGlow, castShadow: false });
+          for (let i = 0; i < 3; i++) {
+            const dx = (dinCx - dinZoneW * 0.5) + (i + 0.5) * (dinZoneW / 3);
+            pushLocalPart(item, dx, sideMidY, d * 0.48, (dinZoneW / 3) - 0.022, sideBodyH - 0.05, 0.014, { color: shadeRgb(creamDoor, 0.98), roughness: 0.48 });
+            pushLocalPart(item, dx + (dinZoneW / 6) - 0.05, sideMidY + 0.14, d * 0.495, 0.014, 0.18, 0.016, { color: champagne, roughness: 0.22 });
+          }
         }
+        // Continuous Carrara marble sideboard countertop spanning cleanly over the wine cooler!
+        pushLocalPart(item, dinCx, sideTopY + 0.018, 0.03, dinZoneW + 0.02, 0.036, d * 0.98, { color: marble, tex: TEXTURES.marble, roughness: 0.20 });
 
         if (!showUpper) break;
 
@@ -2484,18 +2515,19 @@
         // C. DINING EXTENSION: ILLUMINATED MARBLE NICHE + SCULPTURAL MID-LEVEL CABINET (中間櫃!)
         //    Asymmetric open/closed rhythm so it feels bespoke & airy, NOT boxy "硬賓賓"!
         // -----------------------------------------------------------------
-        // 1. Open Illuminated Marble Backsplash Niche (Y: 0.81..1.24)
-        pushLocalPart(item, dinCx, 1.03, -d * 0.34, dinZoneW, 0.44, 0.035, { color: marble, tex: TEXTURES.marble, roughness: 0.22 });
+        const nicheBot = sideTopY + 0.036;
+        const nicheTop = hasBuiltInWine ? 1.30 : 1.23;
+        const nicheH = nicheTop - nicheBot;
+        pushLocalPart(item, dinCx, (nicheBot + nicheTop) * 0.5, -d * 0.34, dinZoneW, nicheH + 0.02, 0.035, { color: marble, tex: TEXTURES.marble, roughness: 0.22 });
         // Under-mid-cabinet warm task LED light washing down onto the marble sideboard!
-        pushLocalPart(item, dinCx, 1.21, -0.02, dinZoneW * 0.90, 0.018, 0.045, { color: warmLed, emissive: ledGlow, castShadow: false });
-        // Curated serving decor in the niche (coffee/wine decanter + sculptural bowl)
-        pushLocalPart(item, dinCx + 0.34, 0.91, 0.05, 0.13, 0.19, 0.13, { color: [0.22, 0.20, 0.18], cyl: true, roughness: 0.25 });
-        pushLocalPart(item, dinCx - 0.26, 0.87, 0.06, 0.22, 0.10, 0.14, { color: champagne, roughness: 0.3 });
+        pushLocalPart(item, dinCx, nicheTop - 0.015, -0.02, dinZoneW * 0.90, 0.018, 0.045, { color: warmLed, emissive: ledGlow, castShadow: false });
+        // Curated serving decor in the niche (wine decanter + sculptural bowl right above the wine cooler!)
+        pushLocalPart(item, dinCx + 0.34, nicheBot + 0.095, 0.05, 0.13, 0.19, 0.13, { color: [0.22, 0.20, 0.18], cyl: true, roughness: 0.25 });
+        pushLocalPart(item, dinCx - 0.26, nicheBot + 0.05, 0.06, 0.22, 0.10, 0.14, { color: champagne, roughness: 0.3 });
 
-        // 2. Sculptural Mid-Level Feature Cabinet (中間櫃, Y: 1.23..1.98)
-        //    Right half (closer to TV): Lit Bronze-Glass Display Vitrine (2 shelves!)
-        //    Left half (closer to Dining): Fluted Oak Closed Cabinet + Recessed Open Accent Slot
-        const midH = 0.75, midCy = 1.605;
+        // 2. Sculptural Mid-Level Feature Cabinet (中間櫃, Y: nicheTop..1.99)
+        const midTop = 1.99;
+        const midH = midTop - nicheTop, midCy = (nicheTop + midTop) * 0.5;
         const vitW = dinZoneW * 0.48;
         const vitCx = dinCx + dinZoneW * 0.25;
         const closedW = dinZoneW * 0.48;
@@ -3556,7 +3588,7 @@
       mergeMaster: state.mergeMaster, useShower: state.useShower,
       items: state.items, comments: state.comments
     };
-    try { localStorage.setItem('lamirabelle_39f_v6_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
+    try { localStorage.setItem('lamirabelle_39f_v7_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
   }
 
   document.getElementById('btn-save-local').addEventListener('click', () => {
@@ -3719,7 +3751,7 @@
     persistLocal();
     let loaded = null;
     try {
-      const raw = localStorage.getItem('lamirabelle_39f_v6_' + targetDraft);
+      const raw = localStorage.getItem('lamirabelle_39f_v7_' + targetDraft);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items)) loaded = parsed;
