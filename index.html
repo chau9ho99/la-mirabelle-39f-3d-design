@@ -728,22 +728,21 @@
       };
     };
     return [
-      // LIV/DIN (x: 0..2.6, z: 0..5.75) — BUILT-IN WINE COOLER IN TV WALL + CENTERED 1450mm SOFA!
-      // Left 3.875m Long Wall: Full-length Integrated Carrara Marble + Cove LED + Built-in Wine Cooler Cutout + Upper Lit Glass Display Wall!
-      mk('tvfeaturewall', 0.21, 1.95, 90, { w: 3.76, d: 0.42, h: 2.76 }),
-      // 48-Bottle Low Wine Cooler slid neatly into the 640x885mm under-counter cutout (protrudes ~170mm proud!)
+      // LIV/DIN (x: 0..2.6, z: 0..5.75) — USER'S SAVED LAYOUT: 3.2m TV FEATURE WALL + WINE COOLER + DINING TABLE + OSIM AT REAR!
+      // Left Long Wall: 3.2m Integrated Carrara Marble + Cove LED + Upper Lit Glass Display Wall
+      mk('tvfeaturewall', 0.05, 1.45, 90, { w: 3.20, d: 0.42, h: 2.76 }),
+      // 48-Bottle Low Wine Cooler tucked right beside/under the TV wall
       mk('winecooler', 0.305, 3.01, 90, { w: 0.60, d: 0.57, h: 0.85 }),
-      // Right 2.125m Structural Wall: 1450mm 2-Seat Sofa now DEAD-CENTER opposite 65" TV + Side Table Lamp!
+      // Right 2.125m Structural Wall: 1450mm 2-Seat Sofa dead-center opposite 65" TV + Side Table Lamp
       mk('rug', 1.38, 1.12, 90, { w: 2.08, d: 1.54 }),
       mk('sofa2', 2.16, 1.12, -90, { w: 1.45, d: 0.84 }),
       mk('nightstand', 2.34, 0.18, -90, { name: '梳化邊几+暖燈', w: 0.36, d: 0.38, h: 0.82 }),
       mk('coffeetable', 1.24, 1.12, -90, { w: 0.96, d: 0.48 }),
       mk('plant', 0.68, 0.28, 0, { w: 0.42, d: 0.42, h: 1.56 }),
-      // Existing OSIM Massage Chair (750 x 1100mm): angled toward 39/F Sea View & TV with clean clearance for wine cooler door & corridor!
-      mk('massagechair', 1.52, 3.35, 160, { w: 0.75, d: 1.10, h: 1.12 }),
-      // Existing Dining Table (950 x 750mm, no chairs): spacious all-around walkway in Dining zone + Floor Lamp in corner
-      mk('diningtable', 1.14, 5.02, 0, { w: 0.95, d: 0.75 }),
-      mk('floorlamp', 2.34, 5.46, 0, { w: 0.36, d: 0.36, h: 1.72 }),
+      // Existing OSIM Massage Chair (750 x 1100mm) at rear dining corner facing forward
+      mk('massagechair', 2.00, 5.10, 180, { w: 0.75, d: 1.10, h: 1.12 }),
+      // Existing Dining Table (950 x 750mm, no chairs) in mid-dining zone
+      mk('diningtable', 1.60, 3.45, 0, { w: 0.95, d: 0.75 }),
       mk('shoecabinet', -0.58, 4.46, 0, { w: 1.08, d: 0.36, h: 2.35 }), // Foyer shoe cabinet!
 
       // BALCONY (x: 0..2.25, z: -1.28..0)
@@ -916,7 +915,7 @@
 
   if (!decodeShareHash()) {
     try {
-      const saved = localStorage.getItem('lamirabelle_39f_v9_' + state.activeDraft);
+      const saved = localStorage.getItem('lamirabelle_39f_v10_' + state.activeDraft);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -3911,7 +3910,7 @@
       mergeMaster: state.mergeMaster, useShower: state.useShower,
       items: state.items, comments: state.comments
     };
-    try { localStorage.setItem('lamirabelle_39f_v9_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
+    try { localStorage.setItem('lamirabelle_39f_v10_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
   }
 
   function triggerManualSave() {
@@ -4085,7 +4084,7 @@
     persistLocal();
     let loaded = null;
     try {
-      const raw = localStorage.getItem('lamirabelle_39f_v9_' + targetDraft);
+      const raw = localStorage.getItem('lamirabelle_39f_v10_' + targetDraft);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items)) loaded = parsed;
