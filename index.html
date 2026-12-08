@@ -10,13 +10,16 @@
     html, body {
       width: 100%;
       height: 100%;
+      height: 100dvh;
       margin: 0;
       padding: 0;
       overflow: hidden;
       background: var(--background);
       color: var(--foreground);
       user-select: none;
+      -webkit-user-select: none;
     }
+    .safe-pb { padding-bottom: max(0.4rem, env(safe-area-inset-bottom)); }
     .glass-panel {
       background: color-mix(in srgb, var(--card) 92%, transparent);
       backdrop-filter: blur(14px);
@@ -47,23 +50,23 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col">
 
   <!-- TOP STUDIO BAR -->
-  <header class="shrink-0 z-30 border-b border-[var(--border)] bg-[var(--card)] px-3 py-2 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <button id="btn-toggle-sidebar" title="展開/收合工具欄" class="md:hidden shrink-0 w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] hover:opacity-80">
+  <header class="shrink-0 z-30 border-b border-[var(--border)] bg-[var(--card)] px-2.5 md:px-3 py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="btn-toggle-sidebar" title="展開/收合工具欄" class="md:hidden shrink-0 w-9 h-9 rounded-lg border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] active:scale-95 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <div class="w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 font-semibold text-xs tracking-tight">39F</div>
+      <div class="hidden sm:flex w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] items-center justify-center shrink-0 font-semibold text-xs tracking-tight">39F</div>
       <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <h1 class="text-sm font-semibold truncate">海瑅灣 I · 1B座 39/F A室</h1>
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-xs sm:text-sm font-semibold truncate">海瑅灣 I · 39/F A室</h1>
           <span class="hidden sm:inline-block text-xs px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono">實用面積 612 平方呎</span>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">日出康城 LA MIRABELLE I · 1:1 毫米藍本 · 39樓將軍澳跨灣大橋海景</p>
+        <p class="text-xs text-[var(--muted-foreground)] truncate hidden md:block">日出康城 LA MIRABELLE I · 1:1 毫米藍本 · 39樓將軍澳跨灣大橋海景</p>
       </div>
     </div>
 
-    <!-- Camera View Switcher -->
-    <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 max-w-[46vw] lg:max-w-none" id="camera-bar">
+    <!-- Desktop Camera View Switcher (Mobile uses thumb-friendly bottom dock!) -->
+    <div class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 max-w-[46vw] lg:max-w-none" id="camera-bar">
       <button data-cam="bird" class="cam-btn chip-active px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] whitespace-nowrap transition">鳥瞰全景</button>
       <button data-cam="living" class="cam-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap hover:opacity-85 transition">客飯廳</button>
       <button data-cam="balcony" class="cam-btn px-2.5 py-1 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap hover:opacity-85 transition">39/F海景</button>
@@ -75,19 +78,24 @@
 
     <!-- Action Controls -->
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="btn-comments" title="朋友意見留言及分享連結" class="px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] flex items-center gap-1.5 transition">
+      <!-- Quick Mobile A/B Draft Toggle right in top bar -->
+      <div class="flex md:hidden items-center rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-[11px] font-medium">
+        <button data-draft="draftA" class="draft-btn chip-active px-2 py-1 rounded-md transition">方案A</button>
+        <button data-draft="draftB" class="draft-btn px-2 py-1 rounded-md transition">方案B</button>
+      </div>
+      <button id="btn-comments" title="朋友意見留言及分享連結" class="px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] flex items-center gap-1 transition">
         <span>💬</span>
         <span class="hidden sm:inline">朋友留言</span>
         <span id="comment-badge" class="px-1.5 py-0.2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-mono">1</span>
       </button>
-      <button id="btn-measure" title="量度距離 (點選兩點)" class="px-2 py-1.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-85 flex items-center gap-1">
+      <button id="btn-measure" title="量度距離 (點選兩點)" class="hidden sm:flex px-2 py-1.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)] hover:opacity-85 items-center gap-1">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l14-14 4 4L7 21H3v-4z"/></svg>
         <span class="hidden xl:inline">量度</span>
       </button>
-      <button id="btn-undo" title="復原 (Ctrl+Z)" class="w-7 h-7 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-85 flex items-center justify-center disabled:opacity-40">
+      <button id="btn-undo" title="復原 (Ctrl+Z)" class="hidden sm:flex w-7 h-7 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-85 items-center justify-center disabled:opacity-40">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l-4-4 4-4M5 10h11a4 4 0 010 8h-1"/></svg>
       </button>
-      <button id="btn-snapshot" title="匯出效果圖 PNG" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 flex items-center gap-1">
+      <button id="btn-snapshot" title="匯出效果圖 PNG" class="px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 flex items-center gap-1">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
         <span class="hidden lg:inline">匯出圖</span>
       </button>
@@ -97,15 +105,23 @@
   <!-- MAIN WORKSPACE -->
   <div class="flex-1 min-h-0 flex relative overflow-hidden">
 
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="hidden md:hidden fixed inset-0 z-20 bg-black/50 backdrop-blur-[2px]"></div>
+
     <!-- LEFT SIDEBAR -->
-    <aside id="left-sidebar" class="z-20 w-72 shrink-0 border-r border-[var(--border)] bg-[var(--card)] flex flex-col transition-transform duration-200 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0 shadow-xl md:shadow-none">
+    <aside id="left-sidebar" class="z-30 md:z-20 w-72 max-w-[85vw] shrink-0 border-r border-[var(--border)] bg-[var(--card)] flex flex-col transition-transform duration-200 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+      <!-- Mobile Drawer Close Header -->
+      <div class="md:hidden px-3 py-2 border-b border-[var(--border)] flex items-center justify-between text-xs font-semibold">
+        <span>設計工具箱（傢俬 · 間格 · 風格）</span>
+        <button id="btn-close-sidebar" class="w-7 h-7 rounded-md bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
+      </div>
       <!-- Draft Switcher -->
       <div class="p-2 border-b border-[var(--border)] bg-[var(--background)]/60">
         <div class="grid grid-cols-2 gap-1 text-xs font-medium" id="draft-switcher">
-          <button data-draft="draftA" class="draft-btn py-1.5 px-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition truncate" title="屋主現有設計（日系原木 · 獨立書房/梗廚）">方案 A · 現有</button>
-          <button data-draft="draftB" class="draft-btn chip-active py-1.5 px-2 rounded-md border border-[var(--border)] transition truncate" title="設計師自由概念（開放式海景OSIM閣 · 雲石吧檯 · 人字拼輕奢）">方案 B · 設計師 ✨</button>
+          <button data-draft="draftA" class="draft-btn chip-active py-1.5 px-2 rounded-md border border-[var(--border)] transition truncate" title="屋主現有設計（日系原木 · 獨立書房/梗廚）">方案 A · 現有</button>
+          <button data-draft="draftB" class="draft-btn py-1.5 px-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition truncate" title="設計師自由概念（開放式海景OSIM閣 · 雲石吧檯 · 人字拼輕奢）">方案 B · 設計師 ✨</button>
         </div>
-        <div id="draft-subtitle" class="text-[11px] text-[var(--muted-foreground)] mt-1.5 px-0.5 leading-snug">海景極致開揚版：書房變 39/F 海景 OSIM 放鬆閣＋半開放雲石吧檯＋企缸＋人字拼輕奢</div>
+        <div id="draft-subtitle" class="text-[11px] text-[var(--muted-foreground)] mt-1.5 px-0.5 leading-snug">屋主方案：日系暖木 · 電視櫃底開窿嵌48支紅酒櫃 · 1450梳化置中 · 客廳OSIM · 獨立書房/梗廚</div>
       </div>
 
       <!-- Tabs -->
@@ -308,37 +324,46 @@
       </div>
 
       <!-- Walkthrough Virtual Controls (only shown in Walkthrough Mode) -->
-      <div id="walk-hud" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-10 glass-panel rounded-2xl px-3 py-2 flex items-center gap-2 shadow-lg">
-        <div class="grid grid-cols-3 gap-1">
+      <div id="walk-hud" class="hidden absolute bottom-3 md:bottom-14 left-1/2 -translate-x-1/2 z-10 glass-panel rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-lg">
+        <div class="grid grid-cols-3 gap-1.5">
           <div></div>
-          <button data-move="fwd" class="walk-key w-8 h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold">W</button>
+          <button data-move="fwd" class="walk-key w-10 h-10 md:w-8 md:h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold active:bg-[var(--primary)] active:text-white">▲</button>
           <div></div>
-          <button data-move="left" class="walk-key w-8 h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold">A</button>
-          <button data-move="back" class="walk-key w-8 h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold">S</button>
-          <button data-move="right" class="walk-key w-8 h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold">D</button>
+          <button data-move="left" class="walk-key w-10 h-10 md:w-8 md:h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold active:bg-[var(--primary)] active:text-white">◀</button>
+          <button data-move="back" class="walk-key w-10 h-10 md:w-8 md:h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold active:bg-[var(--primary)] active:text-white">▼</button>
+          <button data-move="right" class="walk-key w-10 h-10 md:w-8 md:h-8 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-center justify-center text-xs font-bold active:bg-[var(--primary)] active:text-white">▶</button>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] pl-1 pr-2 leading-snug">
+        <div class="text-xs text-[var(--muted-foreground)] pl-1 pr-1 leading-snug hidden sm:block">
           <div class="font-medium text-[var(--foreground)]">第一身漫遊 (眼高 1.62m)</div>
-          <div>WASD / 方向鍵移動 · 拖曳畫面環視海景</div>
+          <div>方向鍵移動 · 拖曳畫面環視海景</div>
         </div>
+      </div>
+
+      <!-- Mobile One-Handed Quick Zoom Buttons -->
+      <div id="mobile-zoom-pad" class="md:hidden absolute bottom-3 right-3 z-10 flex flex-col gap-1.5">
+        <button id="btn-zoom-in" aria-label="放大" class="w-10 h-10 rounded-full glass-panel shadow-md flex items-center justify-center text-base font-bold text-[var(--foreground)] active:scale-95 transition">+</button>
+        <button id="btn-zoom-out" aria-label="縮小" class="w-10 h-10 rounded-full glass-panel shadow-md flex items-center justify-center text-base font-bold text-[var(--foreground)] active:scale-95 transition">−</button>
       </div>
 
       <!-- Bottom Hint Bar -->
-      <div class="absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2.5 py-1 text-xs text-[var(--muted-foreground)] pointer-events-none hidden sm:flex items-center gap-2 shadow-sm">
+      <div class="absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2.5 py-1 text-xs text-[var(--muted-foreground)] pointer-events-none hidden md:flex items-center gap-2 shadow-sm">
         <span id="hint-text">左鍵拖曳旋轉 · 右鍵/Shift平移 · 滾輪縮放 · 點選傢俬直接拖曳擺位</span>
+      </div>
+      <div class="md:hidden absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2 py-1 text-[11px] text-[var(--muted-foreground)] pointer-events-none shadow-sm">
+        單指旋轉 · 雙指縮放平移 · 點選傢俬微調
       </div>
 
       <!-- Toast Notification -->
-      <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-14 left-1/2 -translate-x-1/2 z-30 glass-panel px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md"></div>
+      <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-14 left-1/2 -translate-x-1/2 z-30 glass-panel px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md max-w-[90vw] text-center"></div>
 
-      <!-- RIGHT CONTEXTUAL FURNITURE INSPECTOR -->
-      <aside id="inspector" class="hidden z-20 absolute top-3 right-3 bottom-3 w-64 glass-panel rounded-xl shadow-xl flex flex-col overflow-hidden text-xs">
-        <div class="px-3 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+      <!-- CONTEXTUAL FURNITURE INSPECTOR (Bottom Sheet on Mobile, Right Panel on Desktop) -->
+      <aside id="inspector" class="hidden z-20 absolute inset-x-2 bottom-2 max-h-[46vh] md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-64 md:max-h-none glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
+        <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0">
           <div class="min-w-0">
             <div id="insp-name" class="font-semibold text-sm truncate">梳化</div>
             <div id="insp-room" class="text-[var(--muted-foreground)]">客飯廳 LIV/DIN</div>
           </div>
-          <button id="btn-close-insp" class="w-6 h-6 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
+          <button id="btn-close-insp" class="w-7 h-7 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
         </div>
 
         <div class="flex-1 overflow-y-auto thin-scroll p-3 space-y-3.5">
@@ -350,10 +375,10 @@
             </div>
             <input id="insp-rot" type="range" min="0" max="355" step="5" value="0" class="w-full" />
             <div class="grid grid-cols-4 gap-1 mt-1.5">
-              <button data-drot="-90" class="rot-step py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-90°</button>
-              <button data-drot="-45" class="rot-step py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-45°</button>
-              <button data-drot="45" class="rot-step py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+45°</button>
-              <button data-drot="90" class="rot-step py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+90°</button>
+              <button data-drot="-90" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-90°</button>
+              <button data-drot="-45" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-45°</button>
+              <button data-drot="45" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+45°</button>
+              <button data-drot="90" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+90°</button>
             </div>
           </div>
 
@@ -381,10 +406,10 @@
               <span id="insp-pos" class="font-mono text-[var(--foreground)]">1300, 2100 mm</span>
             </div>
             <div class="grid grid-cols-4 gap-1 mt-1.5">
-              <button data-nudge="0,-0.05" class="nudge-btn py-1 rounded border border-[var(--border)] bg-[var(--background)]">↑</button>
-              <button data-nudge="0,0.05" class="nudge-btn py-1 rounded border border-[var(--border)] bg-[var(--background)]">↓</button>
-              <button data-nudge="-0.05,0" class="nudge-btn py-1 rounded border border-[var(--border)] bg-[var(--background)]">←</button>
-              <button data-nudge="0.05,0" class="nudge-btn py-1 rounded border border-[var(--border)] bg-[var(--background)]">→</button>
+              <button data-nudge="0,-0.05" class="nudge-btn py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)]">↑</button>
+              <button data-nudge="0,0.05" class="nudge-btn py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)]">↓</button>
+              <button data-nudge="-0.05,0" class="nudge-btn py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)]">←</button>
+              <button data-nudge="0.05,0" class="nudge-btn py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)]">→</button>
             </div>
           </div>
 
@@ -395,28 +420,28 @@
           </div>
         </div>
 
-        <div class="p-2.5 border-t border-[var(--border)] grid grid-cols-2 gap-1.5">
-          <button id="btn-dup-item" class="py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-85 font-medium">複製</button>
-          <button id="btn-del-item" class="py-1.5 rounded-md bg-rose-600 text-white hover:bg-rose-700 font-medium">刪除</button>
+        <div class="p-2.5 border-t border-[var(--border)] grid grid-cols-2 gap-1.5 shrink-0">
+          <button id="btn-dup-item" class="py-2 md:py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-85 font-medium">複製</button>
+          <button id="btn-del-item" class="py-2 md:py-1.5 rounded-md bg-rose-600 text-white hover:bg-rose-700 font-medium">刪除</button>
         </div>
       </aside>
 
-      <!-- FRIEND COMMENTS & SHARE DRAWER -->
-      <aside id="comments-drawer" class="hidden z-30 absolute top-3 right-3 bottom-3 w-80 max-w-[calc(100vw-24px)] glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
-        <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+      <!-- FRIEND COMMENTS & SHARE DRAWER (Full-Width Sheet on Mobile, Right Panel on Desktop) -->
+      <aside id="comments-drawer" class="hidden z-30 absolute inset-x-2 top-2 bottom-2 md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-80 glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
+        <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex items-center justify-between shrink-0">
           <div>
             <div class="font-semibold text-sm flex items-center gap-1.5"><span>💬</span><span>朋友意見 & 分享</span></div>
             <div class="text-[var(--muted-foreground)]">免登入即可留言，或複製連結回傳給屋主</div>
           </div>
-          <button id="btn-close-comments" class="w-6 h-6 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
+          <button id="btn-close-comments" class="w-7 h-7 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
         </div>
 
         <!-- Quick Share Actions -->
-        <div class="p-2.5 border-b border-[var(--border)] bg-[var(--background)]/60 space-y-1.5">
-          <button id="btn-share-link" class="w-full py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition flex items-center justify-center gap-1.5">
+        <div class="p-2.5 border-b border-[var(--border)] bg-[var(--background)]/60 space-y-1.5 shrink-0">
+          <button id="btn-share-link" class="w-full py-2.5 md:py-2 px-3 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition flex items-center justify-center gap-1.5">
             <span>📤</span><span>複製分享連結（連現時擺位＋所有留言）</span>
           </button>
-          <a id="btn-github-issue" href="https://github.com/chau9ho99/la-mirabelle-39f-3d-design/issues/1" target="_blank" rel="noopener" class="w-full py-1.5 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition flex items-center justify-center gap-1.5 text-[var(--foreground)]">
+          <a id="btn-github-issue" href="https://github.com/chau9ho99/la-mirabelle-39f-3d-design/issues/1" target="_blank" rel="noopener" class="w-full py-2 md:py-1.5 px-3 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] transition flex items-center justify-center gap-1.5 text-[var(--foreground)]">
             <span>🌐</span><span>同步到公開留言區 (GitHub Issue)</span>
           </a>
         </div>
@@ -424,11 +449,11 @@
         <!-- Comments Feed -->
         <div id="comments-list" class="flex-1 overflow-y-auto thin-scroll p-3 space-y-2.5"></div>
 
-        <!-- New Comment Composer -->
-        <form id="comment-form" class="p-3 border-t border-[var(--border)] space-y-2 bg-[var(--card)]">
+        <!-- New Comment Composer (text-base on mobile prevents iOS Safari auto-zoom!) -->
+        <form id="comment-form" class="p-3 border-t border-[var(--border)] space-y-2 bg-[var(--card)] shrink-0">
           <div class="grid grid-cols-2 gap-1.5">
-            <input id="c-author" type="text" placeholder="你嘅稱呼 (如: 阿明)" maxlength="24" required class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)]" />
-            <select id="c-room" class="px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)]">
+            <input id="c-author" type="text" placeholder="你嘅稱呼 (如: 阿明)" maxlength="24" required class="text-base md:text-xs px-2.5 py-2 md:py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)]" />
+            <select id="c-room" class="text-base md:text-xs px-2 py-2 md:py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)]">
               <option value="整體設計">整體設計</option>
               <option value="高架儲物房">高架儲物房</option>
               <option value="客飯廳">客飯廳</option>
@@ -437,12 +462,23 @@
               <option value="廚房/浴室">廚房/浴室</option>
             </select>
           </div>
-          <textarea id="c-body" rows="2" placeholder="寫低你嘅建議，例如：高架床唔檔海景好正！OSIM 放呢度好夾..." required maxlength="360" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)] resize-none"></textarea>
-          <button type="submit" class="w-full py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">發佈留言</button>
+          <textarea id="c-body" rows="2" placeholder="寫低你嘅建議，例如：高架床唔檔海景好正！酒櫃嵌電視櫃好夾..." required maxlength="360" class="text-base md:text-xs w-full px-2.5 py-2 md:py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] outline-none focus:border-[var(--primary)] resize-none"></textarea>
+          <button type="submit" class="w-full py-2.5 md:py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">發佈留言</button>
         </form>
       </aside>
     </main>
   </div>
+
+  <!-- MOBILE THUMB-FRIENDLY BOTTOM CAMERA DOCK -->
+  <nav id="mobile-cam-dock" class="md:hidden shrink-0 z-20 border-t border-[var(--border)] bg-[var(--card)] px-2 pt-1.5 safe-pb flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+    <button data-cam="bird" class="cam-btn chip-active px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] whitespace-nowrap transition">鳥瞰全景</button>
+    <button data-cam="living" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">客飯廳</button>
+    <button data-cam="balcony" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">39/F海景</button>
+    <button data-cam="br" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">高架儲物房</button>
+    <button data-cam="master" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">主人房</button>
+    <button data-cam="walk" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">第一身漫遊</button>
+    <button data-cam="plan2d" class="cam-btn px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] whitespace-nowrap transition">2D尺寸圖</button>
+  </nav>
 
 <script>
 (() => {
@@ -794,8 +830,8 @@
     draftB: '海景開揚版：電視櫃底開窿嵌48支紅酒櫃＋1450梳化置中對電視＋開放海景OSIM閣＋雲石吧檯'
   };
 
-  // Start on Draft B so the newly crafted designer free-flow concept opens immediately, while Draft A is 1 click away!
-  const initDraft = getDraftTemplate('draftB');
+  // Default to Draft A (屋主現有方案), with Draft B (設計師開揚版) 1 click away!
+  const initDraft = getDraftTemplate('draftA');
   const state = {
     activeDraft: initDraft.activeDraft,
     theme: initDraft.theme,
@@ -850,7 +886,7 @@
 
   if (!decodeShareHash()) {
     try {
-      const saved = localStorage.getItem('lamirabelle_39f_v8_' + state.activeDraft);
+      const saved = localStorage.getItem('lamirabelle_39f_v9_' + state.activeDraft);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.items)) {
@@ -2836,12 +2872,32 @@
     return best;
   }
 
-  // Pointer interaction for 3D Canvas
+  // Pointer & Multi-Touch (Pinch-to-Zoom + 2-Finger Pan + 1-Finger Orbit/Drag) for 3D Canvas
   let ptr = { down: false, mode: null, x: 0, y: 0, moved: false, dragItem: null, dragOff: [0,0], historyPushed: false };
+  const activePointers = new Map();
+  let pinchState = { dist: 0, cx: 0, cy: 0 };
+
+  function getPinchMetrics() {
+    const pts = Array.from(activePointers.values());
+    const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
+    return { dist: Math.hypot(dx, dy) || 1, cx: (pts[0].x + pts[1].x) * 0.5, cy: (pts[0].y + pts[1].y) * 0.5 };
+  }
 
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('pointerdown', e => {
     canvas.setPointerCapture(e.pointerId);
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // Switch seamlessly into 2-finger pinch-zoom + pan on mobile/tablet!
+    if (activePointers.size === 2 && state.camMode !== 'walk') {
+      ptr.down = true;
+      ptr.mode = 'pinch';
+      ptr.moved = true;
+      ptr.dragItem = null;
+      pinchState = getPinchMetrics();
+      return;
+    }
+
     ptr.down = true; ptr.x = e.clientX; ptr.y = e.clientY; ptr.moved = false; ptr.historyPushed = false;
 
     if (state.camMode === 'walk') {
@@ -2876,9 +2932,26 @@
   });
 
   canvas.addEventListener('pointermove', e => {
-    if (!ptr.down) return;
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size >= 2 && ptr.mode === 'pinch') {
+      const m = getPinchMetrics();
+      const ratio = pinchState.dist / m.dist;
+      cam.tDist = Math.max(2.2, Math.min(26.0, cam.tDist * ratio));
+      // 2-finger pan
+      const pdx = m.cx - pinchState.cx, pdy = m.cy - pinchState.cy;
+      const scale = cam.dist * 0.0016;
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      cam.tTarget[0] -= (pdx * cy + pdy * sy) * scale;
+      cam.tTarget[2] -= (-pdx * sy + pdy * cy) * scale;
+      pinchState = m;
+      return;
+    }
+
+    if (!ptr.down || activePointers.size > 1) return;
     const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
-    if (Math.hypot(dx, dy) > 3) ptr.moved = true;
+    if (Math.hypot(dx, dy) > 4) ptr.moved = true;
     ptr.x = e.clientX; ptr.y = e.clientY;
 
     if (ptr.mode === 'fpsLook') {
@@ -2906,18 +2979,36 @@
     }
   });
 
-  canvas.addEventListener('pointerup', e => {
-    if (!ptr.moved && ptr.mode === 'orbit') {
-      selectItem(ptr.dragItem ? ptr.dragItem.id : null);
+  function handlePointerEnd(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size === 1 && ptr.mode === 'pinch') {
+      const rem = Array.from(activePointers.values())[0];
+      ptr.x = rem.x; ptr.y = rem.y; ptr.mode = 'orbit'; ptr.moved = true;
+      return;
     }
-    ptr.down = false; ptr.mode = null; ptr.dragItem = null;
-  });
+    if (activePointers.size === 0) {
+      if (!ptr.moved && ptr.mode === 'orbit') {
+        selectItem(ptr.dragItem ? ptr.dragItem.id : null);
+      }
+      ptr.down = false; ptr.mode = null; ptr.dragItem = null;
+    }
+  }
+  canvas.addEventListener('pointerup', handlePointerEnd);
+  canvas.addEventListener('pointercancel', handlePointerEnd);
 
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
     if (state.camMode === 'walk') return;
-    cam.tDist = Math.max(2.6, Math.min(26.0, cam.tDist * (1 + e.deltaY * 0.001)));
+    cam.tDist = Math.max(2.2, Math.min(26.0, cam.tDist * (1 + e.deltaY * 0.001)));
   }, { passive: false });
+
+  // Mobile + / - quick zoom buttons
+  document.getElementById('btn-zoom-in').addEventListener('click', () => {
+    if (state.camMode !== 'walk') cam.tDist = Math.max(2.2, cam.tDist * 0.8);
+  });
+  document.getElementById('btn-zoom-out').addEventListener('click', () => {
+    if (state.camMode !== 'walk') cam.tDist = Math.min(26.0, cam.tDist * 1.25);
+  });
 
   // =========================================================================
   // 10. SYNCHRONIZED 2D CAD ARCHITECTURAL PLAN VIEW (WITH EXACT MM LABELS!)
@@ -3213,6 +3304,8 @@
     });
     p2Canvas.classList.toggle('hidden', mode !== 'plan2d');
     document.getElementById('walk-hud').classList.toggle('hidden', mode !== 'walk');
+    const zoomPad = document.getElementById('mobile-zoom-pad');
+    if (zoomPad) zoomPad.classList.toggle('hidden', mode === 'plan2d' || mode === 'walk');
 
     if (mode === 'bird') {
       cam.tTarget = [3.95, 0.75, 2.25]; cam.tYaw = 0.28; cam.tPitch = 0.76; cam.tDist = 13.4;
@@ -3326,6 +3419,7 @@
         state.items.push(newItem);
         selectItem(newItem.id);
         updateItemCount();
+        if (window.innerWidth < 768) closeMobileSidebar();
         showToast(`已新增「${c.name}」— 可直接在畫面拖曳擺位`);
       });
       list.appendChild(btn);
@@ -3355,6 +3449,7 @@
         cam.tTarget = [r.cx, 0.9, r.cz];
         cam.tDist = 4.6;
         cam.tPitch = 0.55;
+        if (window.innerWidth < 768) closeMobileSidebar();
       });
       wrap.appendChild(el);
     }
@@ -3365,7 +3460,7 @@
   for (const col of COLOR_SWATCHES) {
     const b = document.createElement('button');
     b.dataset.col = col;
-    b.className = 'insp-swatch h-6 rounded border border-black/15 ring-[var(--primary)] transition';
+    b.className = 'insp-swatch h-7 md:h-6 rounded border border-black/15 ring-[var(--primary)] transition';
     b.style.background = col;
     b.addEventListener('click', () => {
       const it = state.items.find(i => i.id === state.selectedId);
@@ -3391,10 +3486,25 @@
     });
   });
 
-  // Mobile sidebar drawer toggle
+  // Mobile sidebar drawer open/close with backdrop
+  const leftSidebar = document.getElementById('left-sidebar');
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  function openMobileSidebar() {
+    leftSidebar.classList.remove('-translate-x-full');
+    sidebarBackdrop.classList.remove('hidden');
+    selectItem(null);
+    document.getElementById('comments-drawer').classList.add('hidden');
+  }
+  function closeMobileSidebar() {
+    leftSidebar.classList.add('-translate-x-full');
+    sidebarBackdrop.classList.add('hidden');
+  }
   document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
-    document.getElementById('left-sidebar').classList.toggle('-translate-x-full');
+    if (leftSidebar.classList.contains('-translate-x-full')) openMobileSidebar();
+    else closeMobileSidebar();
   });
+  document.getElementById('btn-close-sidebar').addEventListener('click', closeMobileSidebar);
+  sidebarBackdrop.addEventListener('click', closeMobileSidebar);
 
   // Category filter buttons
   document.querySelectorAll('.cat-btn').forEach(b => {
@@ -3590,7 +3700,7 @@
       mergeMaster: state.mergeMaster, useShower: state.useShower,
       items: state.items, comments: state.comments
     };
-    try { localStorage.setItem('lamirabelle_39f_v8_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
+    try { localStorage.setItem('lamirabelle_39f_v9_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
   }
 
   document.getElementById('btn-save-local').addEventListener('click', () => {
@@ -3753,7 +3863,7 @@
     persistLocal();
     let loaded = null;
     try {
-      const raw = localStorage.getItem('lamirabelle_39f_v8_' + targetDraft);
+      const raw = localStorage.getItem('lamirabelle_39f_v9_' + targetDraft);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.items)) loaded = parsed;
@@ -3777,6 +3887,7 @@
     document.getElementById('btn-undo').disabled = true;
     selectItem(null);
     syncUiFromState();
+    if (window.innerWidth < 768) closeMobileSidebar();
     showToast(targetDraft === 'draftB' ? '已切換至「方案 B · 設計師海景開揚版 ✨」' : '已切換至「方案 A · 屋主現有設計」');
   }
 
