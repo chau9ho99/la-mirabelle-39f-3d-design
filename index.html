@@ -1694,18 +1694,20 @@
     if (opts.glass) glassList.push(obj); else opaqueList.push(obj);
   }
 
-  // Camera state
+  // Camera state (auto-pulled back slightly on portrait phones so full apartment fits cleanly!)
+  const isMobilePortrait = window.innerWidth < window.innerHeight && window.innerWidth < 768;
+  const initBirdDist = isMobilePortrait ? 17.8 : 13.4;
   const cam = {
     // Orbit parameters
     target: [3.95, 0.75, 2.25],
     yaw: 0.28,
     pitch: 0.76,
-    dist: 13.4,
+    dist: initBirdDist,
     // Target lerp
     tTarget: [3.95, 0.75, 2.25],
     tYaw: 0.28,
     tPitch: 0.76,
-    tDist: 13.4,
+    tDist: initBirdDist,
     // Walkthrough FPS state
     fpsPos: [1.35, 1.62, 3.85],
     fpsYaw: 0.0, // 0 = looking toward -Z (Balcony Sea View!)
@@ -2681,7 +2683,9 @@
         cam.target[2] + Math.cos(cam.yaw) * cp * cam.dist
       ];
       const aspect = canvas.width / Math.max(1, canvas.height);
-      const proj = M4.perspective(44 * Math.PI / 180, aspect, 0.15, 160);
+      const isPortrait = aspect < 0.85;
+      const fovyDeg = isPortrait ? 60 : 44;
+      const proj = M4.perspective(fovyDeg * Math.PI / 180, aspect, 0.15, 160);
       const view = M4.lookAt(cam.pos, cam.target, [0, 1, 0]);
       cam.vp = M4.mul(proj, view);
       cam.invVP = M4.invert(cam.vp);
