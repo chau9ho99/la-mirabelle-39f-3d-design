@@ -83,6 +83,10 @@
         <button data-draft="draftA" class="draft-btn chip-active px-2 py-1 rounded-md transition">方案A</button>
         <button data-draft="draftB" class="draft-btn px-2 py-1 rounded-md transition">方案B</button>
       </div>
+      <button id="btn-save-top" title="儲存現時設計（亦會自動儲存）" class="px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-medium border border-emerald-500/40 bg-emerald-600/15 text-emerald-400 hover:bg-emerald-600/25 flex items-center gap-1 transition active:scale-95">
+        <span>💾</span>
+        <span id="save-top-label">儲存</span>
+      </button>
       <button id="btn-comments" title="朋友意見留言及分享連結" class="px-2 sm:px-2.5 py-1.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] flex items-center gap-1 transition">
         <span>💬</span>
         <span class="hidden sm:inline">朋友留言</span>
@@ -109,7 +113,7 @@
     <div id="sidebar-backdrop" class="hidden md:hidden fixed inset-0 z-20 bg-black/50 backdrop-blur-[2px]"></div>
 
     <!-- LEFT SIDEBAR -->
-    <aside id="left-sidebar" class="z-30 md:z-20 w-72 max-w-[85vw] shrink-0 border-r border-[var(--border)] bg-[var(--card)] flex flex-col transition-transform duration-200 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0 shadow-2xl md:shadow-none">
+    <aside id="left-sidebar" class="z-30 md:z-20 w-72 max-w-[85vw] shrink-0 border-r border-[var(--border)] bg-[var(--card)] flex flex-col transition-transform duration-200 absolute md:relative inset-y-0 left-0 -translate-x-full md:translate-x-0 pointer-events-none md:pointer-events-auto shadow-2xl md:shadow-none">
       <!-- Mobile Drawer Close Header -->
       <div class="md:hidden px-3 py-2 border-b border-[var(--border)] flex items-center justify-between text-xs font-semibold">
         <span>設計工具箱（傢俬 · 間格 · 風格）</span>
@@ -349,7 +353,7 @@
       <div class="absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2.5 py-1 text-xs text-[var(--muted-foreground)] pointer-events-none hidden md:flex items-center gap-2 shadow-sm">
         <span id="hint-text">左鍵拖曳旋轉 · 右鍵/Shift平移 · 滾輪縮放 · 點選傢俬直接拖曳擺位</span>
       </div>
-      <div class="md:hidden absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2 py-1 text-[11px] text-[var(--muted-foreground)] pointer-events-none shadow-sm">
+      <div id="mobile-hint" class="md:hidden absolute bottom-3 left-3 z-10 glass-panel rounded-lg px-2 py-1 text-[11px] text-[var(--muted-foreground)] pointer-events-none shadow-sm">
         單指旋轉 · 雙指縮放平移 · 點選傢俬微調
       </div>
 
@@ -357,7 +361,7 @@
       <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-14 left-1/2 -translate-x-1/2 z-30 glass-panel px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md max-w-[90vw] text-center"></div>
 
       <!-- CONTEXTUAL FURNITURE INSPECTOR (Bottom Sheet on Mobile, Right Panel on Desktop) -->
-      <aside id="inspector" class="hidden z-20 absolute inset-x-2 bottom-2 max-h-[46vh] md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-64 md:max-h-none glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
+      <aside id="inspector" class="hidden z-20 absolute inset-x-2 bottom-2 max-h-[50vh] md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-64 md:max-h-none glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
         <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0">
           <div class="min-w-0">
             <div id="insp-name" class="font-semibold text-sm truncate">梳化</div>
@@ -366,19 +370,37 @@
           <button id="btn-close-insp" class="w-7 h-7 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
         </div>
 
+        <!-- Always-visible Quick Rotate & Auto-Align Bar -->
+        <div class="px-2.5 py-2 border-b border-[var(--border)] bg-[var(--background)]/70 grid grid-cols-3 gap-1.5 shrink-0">
+          <button data-drot="-90" class="rot-step py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium active:scale-95 transition">↺ 90°</button>
+          <button data-drot="90" class="rot-step py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium active:scale-95 transition">↻ 90°</button>
+          <button id="btn-align-wall" class="py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium active:scale-95 transition">🧲 自動排正</button>
+        </div>
+
         <div class="flex-1 overflow-y-auto thin-scroll p-3 space-y-3.5">
-          <!-- Rotation -->
+          <!-- Finger-Spin 360° Rotation Wheel + Slider -->
           <div>
-            <div class="flex justify-between mb-1">
-              <span class="text-[var(--muted-foreground)]">旋轉角度</span>
-              <span id="insp-rot-val" class="font-mono font-medium">0°</span>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-[var(--muted-foreground)]">手指擰轉方向（亦可直接雙指擰轉）</span>
+              <span id="insp-rot-val" class="font-mono font-semibold text-[var(--primary)]">0°</span>
             </div>
-            <input id="insp-rot" type="range" min="0" max="355" step="5" value="0" class="w-full" />
-            <div class="grid grid-cols-4 gap-1 mt-1.5">
-              <button data-drot="-90" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-90°</button>
-              <button data-drot="-45" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-45°</button>
-              <button data-drot="45" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+45°</button>
-              <button data-drot="90" class="rot-step py-1.5 md:py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+90°</button>
+            <div class="flex items-center gap-3">
+              <!-- Interactive 360° Touch Rotation Dial -->
+              <div id="rot-dial" class="relative w-20 h-20 shrink-0 rounded-full border-2 border-[var(--border)] bg-[var(--background)] flex items-center justify-center touch-none cursor-grab active:cursor-grabbing shadow-inner">
+                <div class="absolute inset-2 rounded-full border border-dashed border-[var(--border)]/70 pointer-events-none"></div>
+                <div id="rot-dial-needle" class="absolute inset-0 pointer-events-none" style="transform: rotate(0deg);">
+                  <div class="w-1 h-7 bg-[var(--primary)] rounded-full mx-auto mt-1.5"></div>
+                  <div class="w-3.5 h-3.5 rounded-full bg-[var(--primary)] border-2 border-white shadow mx-auto -mt-8"></div>
+                </div>
+                <span class="text-[10px] font-mono text-[var(--muted-foreground)] pointer-events-none">轉動</span>
+              </div>
+              <div class="flex-1 space-y-2">
+                <input id="insp-rot" type="range" min="0" max="355" step="5" value="0" class="w-full" />
+                <div class="grid grid-cols-2 gap-1">
+                  <button data-drot="-15" class="rot-step py-1.5 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">-15°</button>
+                  <button data-drot="15" class="rot-step py-1.5 rounded border border-[var(--border)] bg-[var(--background)] hover:opacity-80">+15°</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2884,7 +2906,12 @@
   function getPinchMetrics() {
     const pts = Array.from(activePointers.values());
     const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
-    return { dist: Math.hypot(dx, dy) || 1, cx: (pts[0].x + pts[1].x) * 0.5, cy: (pts[0].y + pts[1].y) * 0.5 };
+    return {
+      dist: Math.hypot(dx, dy) || 1,
+      cx: (pts[0].x + pts[1].x) * 0.5,
+      cy: (pts[0].y + pts[1].y) * 0.5,
+      angle: Math.atan2(dy, dx) * 180 / Math.PI
+    };
   }
 
   canvas.addEventListener('contextmenu', e => e.preventDefault());
@@ -2892,13 +2919,24 @@
     canvas.setPointerCapture(e.pointerId);
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-    // Switch seamlessly into 2-finger pinch-zoom + pan on mobile/tablet!
+    // 2 fingers: If a furniture item is selected, 2-finger TWIST rotates it directly! Otherwise 2-finger pinch-zoom + pan camera!
     if (activePointers.size === 2 && state.camMode !== 'walk') {
       ptr.down = true;
-      ptr.mode = 'pinch';
       ptr.moved = true;
-      ptr.dragItem = null;
       pinchState = getPinchMetrics();
+      if (state.selectedId) {
+        const sel = state.items.find(i => i.id === state.selectedId);
+        if (sel) {
+          ptr.mode = 'twistItem';
+          ptr.dragItem = sel;
+          ptr.startItemRot = sel.rot || 0;
+          ptr.startAngle = pinchState.angle;
+          ptr.historyPushed = false;
+          return;
+        }
+      }
+      ptr.mode = 'pinch';
+      ptr.dragItem = null;
       return;
     }
 
@@ -2938,6 +2976,22 @@
   canvas.addEventListener('pointermove', e => {
     if (!activePointers.has(e.pointerId)) return;
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // Direct 2-finger twist rotation for selected furniture!
+    if (activePointers.size >= 2 && ptr.mode === 'twistItem' && ptr.dragItem) {
+      const m = getPinchMetrics();
+      if (!ptr.historyPushed) { pushHistory(); ptr.historyPushed = true; }
+      let rawDeg = (ptr.startItemRot - (m.angle - ptr.startAngle)) % 360;
+      if (rawDeg < 0) rawDeg += 360;
+      // Gentle magnetic snap to 0/90/180/270 when within 6 deg, otherwise 5 deg steps
+      let deg = Math.round(rawDeg / 5) * 5 % 360;
+      for (const cardinal of [0, 90, 180, 270, 360]) {
+        if (Math.abs(rawDeg - cardinal) < 6) { deg = cardinal % 360; break; }
+      }
+      ptr.dragItem.rot = deg;
+      syncInspector();
+      return;
+    }
 
     if (activePointers.size >= 2 && ptr.mode === 'pinch') {
       const m = getPinchMetrics();
@@ -2985,12 +3039,14 @@
 
   function handlePointerEnd(e) {
     activePointers.delete(e.pointerId);
-    if (activePointers.size === 1 && ptr.mode === 'pinch') {
+    if (activePointers.size === 1 && (ptr.mode === 'pinch' || ptr.mode === 'twistItem')) {
+      if (ptr.mode === 'twistItem' && ptr.historyPushed) persistLocal();
       const rem = Array.from(activePointers.values())[0];
       ptr.x = rem.x; ptr.y = rem.y; ptr.mode = 'orbit'; ptr.moved = true;
       return;
     }
     if (activePointers.size === 0) {
+      if (ptr.historyPushed) persistLocal();
       if (!ptr.moved && ptr.mode === 'orbit') {
         selectItem(ptr.dragItem ? ptr.dragItem.id : null);
       }
@@ -3273,7 +3329,10 @@
     p2Drag.item.z = Math.max(-1.1, Math.min(5.55, nz));
     syncInspector();
   });
-  p2Canvas.addEventListener('pointerup', () => { p2Drag = null; });
+  p2Canvas.addEventListener('pointerup', () => {
+    if (p2Drag && p2Drag.pushed) persistLocal();
+    p2Drag = null;
+  });
 
   // =========================================================================
   // 11. UI WIRING, CAMERA PRESETS, INSPECTOR & CATALOG
@@ -3366,8 +3425,14 @@
   function selectItem(id) {
     state.selectedId = id;
     const insp = document.getElementById('inspector');
-    if (!id) { insp.classList.add('hidden'); return; }
+    const mHint = document.getElementById('mobile-hint');
+    if (!id) {
+      insp.classList.add('hidden');
+      if (mHint) mHint.textContent = '單指旋轉 · 雙指縮放平移 · 點選傢俬微調';
+      return;
+    }
     insp.classList.remove('hidden');
+    if (mHint) mHint.textContent = '單指拖移擺位 · 雙指直接擰轉方向 · 或用下方圓盤轉動';
     syncInspector();
   }
 
@@ -3379,6 +3444,8 @@
     const normRot = ((Math.round(it.rot || 0) % 360) + 360) % 360;
     document.getElementById('insp-rot').value = normRot;
     document.getElementById('insp-rot-val').textContent = normRot + '°';
+    const dialNeedle = document.getElementById('rot-dial-needle');
+    if (dialNeedle) dialNeedle.style.transform = `rotate(${normRot}deg)`;
     document.getElementById('insp-w').value = Math.round(it.w * 1000);
     document.getElementById('insp-w-val').textContent = Math.round(it.w * 1000) + ' mm';
     document.getElementById('insp-d').value = Math.round(it.d * 1000);
@@ -3423,6 +3490,7 @@
         state.items.push(newItem);
         selectItem(newItem.id);
         updateItemCount();
+        persistLocal();
         if (window.innerWidth < 768) closeMobileSidebar();
         showToast(`已新增「${c.name}」— 可直接在畫面拖曳擺位`);
       });
@@ -3472,6 +3540,7 @@
       pushHistory();
       it.color = col;
       syncInspector();
+      persistLocal();
     });
     swWrap.appendChild(b);
   }
@@ -3494,13 +3563,13 @@
   const leftSidebar = document.getElementById('left-sidebar');
   const sidebarBackdrop = document.getElementById('sidebar-backdrop');
   function openMobileSidebar() {
-    leftSidebar.classList.remove('-translate-x-full');
+    leftSidebar.classList.remove('-translate-x-full', 'pointer-events-none');
     sidebarBackdrop.classList.remove('hidden');
     selectItem(null);
     document.getElementById('comments-drawer').classList.add('hidden');
   }
   function closeMobileSidebar() {
-    leftSidebar.classList.add('-translate-x-full');
+    leftSidebar.classList.add('-translate-x-full', 'pointer-events-none');
     sidebarBackdrop.classList.add('hidden');
   }
   document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
@@ -3543,6 +3612,7 @@
     el.checked = state[key];
     el.addEventListener('change', () => {
       state[key] = el.checked;
+      persistLocal();
       showToast(el.checked ? msgOn : msgOff);
     });
   };
@@ -3573,6 +3643,7 @@
         x.classList.toggle('border-[var(--primary)]', x === b);
         x.classList.toggle('border-[var(--border)]', x !== b);
       });
+      persistLocal();
       showToast(`已套用「${t.name}」設計風格`);
       syncInspector();
     });
@@ -3587,6 +3658,7 @@
         x.classList.toggle('bg-[var(--background)]', x !== b);
       });
       updateModeBadge();
+      persistLocal();
       showToast(`已切換日照：${TIME_PRESETS[state.timeOfDay].label}`);
     });
   });
@@ -3599,6 +3671,7 @@
         x.classList.toggle('border-2', x === b);
         x.classList.toggle('border-[var(--primary)]', x === b);
       });
+      persistLocal();
     });
   });
   document.querySelectorAll('#wall-swatches button').forEach(b => {
@@ -3608,6 +3681,7 @@
         x.classList.toggle('border-2', x === b);
         x.classList.toggle('border-[var(--primary)]', x === b);
       });
+      persistLocal();
     });
   });
 
@@ -3622,11 +3696,93 @@
       it[prop] = parseFloat(el.value) * scale;
       syncInspector();
     });
+    el.addEventListener('change', () => persistLocal());
   };
   bindInspRange('insp-rot', 'rot', 1);
   bindInspRange('insp-w', 'w', 0.001);
   bindInspRange('insp-d', 'd', 0.001);
   bindInspRange('insp-h', 'h', 0.001);
+
+  // Interactive 360° Circular Finger Rotation Dial (with magnetic 90° snap)
+  const rotDial = document.getElementById('rot-dial');
+  if (rotDial) {
+    let dialActive = false;
+    const applyDialAngle = (clientX, clientY) => {
+      const it = state.items.find(i => i.id === state.selectedId);
+      if (!it) return;
+      const r = rotDial.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5;
+      const cy = r.top + r.height * 0.5;
+      // 0° at top (12 o'clock), increasing clockwise
+      let deg = (Math.atan2(clientX - cx, -(clientY - cy)) * 180 / Math.PI + 360) % 360;
+      const nearest90 = Math.round(deg / 90) * 90;
+      if (Math.abs(deg - nearest90) < 7) {
+        deg = nearest90 % 360;
+      } else {
+        deg = Math.round(deg / 5) * 5 % 360;
+      }
+      it.rot = deg;
+      syncInspector();
+    };
+    rotDial.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      dialActive = true;
+      pushHistory();
+      rotDial.setPointerCapture(e.pointerId);
+      applyDialAngle(e.clientX, e.clientY);
+    });
+    rotDial.addEventListener('pointermove', e => {
+      if (!dialActive) return;
+      e.preventDefault();
+      applyDialAngle(e.clientX, e.clientY);
+    });
+    const endDial = () => {
+      if (!dialActive) return;
+      dialActive = false;
+      persistLocal();
+    };
+    rotDial.addEventListener('pointerup', endDial);
+    rotDial.addEventListener('pointercancel', endDial);
+  }
+
+  // 1-Tap Auto-Align (Snaps rotation to nearest 90° + snaps edge flush to nearest wall if close)
+  const btnAlignWall = document.getElementById('btn-align-wall');
+  if (btnAlignWall) {
+    btnAlignWall.addEventListener('click', () => {
+      const it = state.items.find(i => i.id === state.selectedId);
+      if (!it) return;
+      pushHistory();
+      const snappedRot = (Math.round((it.rot || 0) / 90) * 90 + 360) % 360;
+      it.rot = snappedRot;
+      const isQuarter = snappedRot === 90 || snappedRot === 270;
+      const hw = (isQuarter ? it.d : it.w) * 0.5;
+      const hd = (isQuarter ? it.w : it.d) * 0.5;
+
+      // Key interior wall planes in meters (exact blueprint coordinates)
+      const xWalls = [0.0, 2.60, 2.995, 4.345, 4.42, 6.47, 6.545, 8.795];
+      const zWalls = [0.0, 2.05, 3.00, 5.75];
+      let snappedX = false, snappedZ = false;
+      let bestDx = 0.32, targetX = it.x;
+      for (const wx of xWalls) {
+        const dLeft = Math.abs((it.x - hw) - wx);
+        if (dLeft < bestDx) { bestDx = dLeft; targetX = wx + hw + 0.005; snappedX = true; }
+        const dRight = Math.abs((it.x + hw) - wx);
+        if (dRight < bestDx) { bestDx = dRight; targetX = wx - hw - 0.005; snappedX = true; }
+      }
+      let bestDz = 0.32, targetZ = it.z;
+      for (const wz of zWalls) {
+        const dTop = Math.abs((it.z - hd) - wz);
+        if (dTop < bestDz) { bestDz = dTop; targetZ = wz + hd + 0.005; snappedZ = true; }
+        const dBot = Math.abs((it.z + hd) - wz);
+        if (dBot < bestDz) { bestDz = dBot; targetZ = wz - hd - 0.005; snappedZ = true; }
+      }
+      it.x = snappedX ? targetX : Math.round(it.x * 20) / 20;
+      it.z = snappedZ ? targetZ : Math.round(it.z * 20) / 20;
+      syncInspector();
+      persistLocal();
+      showToast(`已自動排正至 ${snappedRot}°${(snappedX || snappedZ) ? ' 並緊貼牆身' : ''}`);
+    });
+  }
 
   document.querySelectorAll('.rot-step').forEach(b => {
     b.addEventListener('click', () => {
@@ -3635,6 +3791,7 @@
       pushHistory();
       it.rot = ((it.rot || 0) + parseInt(b.dataset.drot, 10) + 360) % 360;
       syncInspector();
+      persistLocal();
     });
   });
 
@@ -3647,6 +3804,7 @@
       it.x = Math.max(-1.2, Math.min(8.6, it.x + dx));
       it.z = Math.max(-1.1, Math.min(5.55, it.z + dz));
       syncInspector();
+      persistLocal();
     });
   });
 
@@ -3658,6 +3816,7 @@
     state.items.push(copy);
     selectItem(copy.id);
     updateItemCount();
+    persistLocal();
     showToast('已複製傢俬');
   });
 
@@ -3667,6 +3826,7 @@
     state.items = state.items.filter(i => i.id !== state.selectedId);
     selectItem(null);
     updateItemCount();
+    persistLocal();
     showToast('已刪除傢俬');
   });
 
@@ -3691,11 +3851,24 @@
     if (state.selectedId && !state.items.some(i => i.id === state.selectedId)) selectItem(null);
     else syncInspector();
     updateItemCount();
+    persistLocal();
     showToast('已復原上一步');
   }
   document.getElementById('btn-undo').addEventListener('click', doUndo);
 
   // Save / Reset / Export / Import (per-draft independent persistence!)
+  function encodeStateHash() {
+    const payload = {
+      activeDraft: state.activeDraft,
+      theme: state.theme, floorMat: state.floorMat, wallColor: state.wallColor,
+      timeOfDay: state.timeOfDay, openStudy: state.openStudy, openKitchen: state.openKitchen,
+      mergeMaster: state.mergeMaster, useShower: state.useShower,
+      items: state.items, comments: state.comments
+    };
+    const jsonStr = JSON.stringify(payload);
+    return btoa(unescape(encodeURIComponent(jsonStr))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
   function persistLocal() {
     const payload = {
       activeDraft: state.activeDraft,
@@ -3707,11 +3880,22 @@
     try { localStorage.setItem('lamirabelle_39f_v9_' + state.activeDraft, JSON.stringify(payload)); } catch (e) {}
   }
 
-  document.getElementById('btn-save-local').addEventListener('click', () => {
+  function triggerManualSave() {
     persistLocal();
+    try { history.replaceState(null, '', '#s=' + encodeStateHash()); } catch (e) {}
+    const lbl = document.getElementById('save-top-label');
+    if (lbl) {
+      lbl.textContent = '已儲存✓';
+      clearTimeout(lbl._t);
+      lbl._t = setTimeout(() => { lbl.textContent = '儲存'; }, 2000);
+    }
     const label = state.activeDraft === 'draftB' ? '方案 B · 設計師概念' : '方案 A · 現有方案';
-    showToast(`已儲存「${label}」至瀏覽器！`);
-  });
+    showToast(`✓ 已儲存「${label}」！每次改動亦會自動保存，下次開返唔會唔見`);
+  }
+
+  document.getElementById('btn-save-local').addEventListener('click', triggerManualSave);
+  const btnSaveTop = document.getElementById('btn-save-top');
+  if (btnSaveTop) btnSaveTop.addEventListener('click', triggerManualSave);
 
   // --- FRIEND COMMENTS & OPEN SHARE LINK SYSTEM ---
   const commentsDrawer = document.getElementById('comments-drawer');
