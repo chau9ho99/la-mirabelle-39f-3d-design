@@ -360,24 +360,32 @@
       <!-- Toast Notification -->
       <div id="toast" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute top-14 left-1/2 -translate-x-1/2 z-30 glass-panel px-3.5 py-1.5 rounded-full text-xs font-medium shadow-md max-w-[90vw] text-center"></div>
 
-      <!-- CONTEXTUAL FURNITURE INSPECTOR (Bottom Sheet on Mobile, Right Panel on Desktop) -->
-      <aside id="inspector" class="hidden z-20 absolute inset-x-2 bottom-2 max-h-[50vh] md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-64 md:max-h-none glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs">
-        <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between shrink-0">
-          <div class="min-w-0">
-            <div id="insp-name" class="font-semibold text-sm truncate">梳化</div>
-            <div id="insp-room" class="text-[var(--muted-foreground)]">客飯廳 LIV/DIN</div>
+      <!-- CONTEXTUAL FURNITURE INSPECTOR (Ultra-Compact Mini-Bar by default on Mobile, Full Side Panel on Desktop) -->
+      <aside id="inspector" class="hidden z-20 absolute inset-x-2 bottom-2 max-h-[48vh] md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:w-64 md:max-h-none glass-panel rounded-xl shadow-2xl flex flex-col overflow-hidden text-xs transition-opacity duration-150">
+        <!-- Compact Header (always visible, ~36px) -->
+        <div class="px-2.5 py-1.5 md:px-3 md:py-2 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0 flex items-center gap-1.5 md:block">
+            <div id="insp-name" class="font-semibold text-xs md:text-sm truncate">梳化</div>
+            <span id="insp-rot-pill" class="md:hidden px-1.5 py-0.5 rounded bg-[var(--primary)]/15 text-[var(--primary)] font-mono text-[11px] font-semibold shrink-0">0°</span>
+            <div id="insp-room" class="hidden md:block text-[var(--muted-foreground)]">客飯廳 LIV/DIN</div>
           </div>
-          <button id="btn-close-insp" class="w-7 h-7 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-toggle-insp-more" class="md:hidden px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[11px] font-medium text-[var(--foreground)] active:scale-95 transition">⚙ 詳細</button>
+            <button id="btn-close-insp" class="w-7 h-7 rounded-md hover:bg-[var(--background)] flex items-center justify-center text-[var(--muted-foreground)]">✕</button>
+          </div>
         </div>
 
-        <!-- Always-visible Quick Rotate & Auto-Align Bar -->
-        <div class="px-2.5 py-2 border-b border-[var(--border)] bg-[var(--background)]/70 grid grid-cols-3 gap-1.5 shrink-0">
-          <button data-drot="-90" class="rot-step py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium active:scale-95 transition">↺ 90°</button>
-          <button data-drot="90" class="rot-step py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium active:scale-95 transition">↻ 90°</button>
-          <button id="btn-align-wall" class="py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium active:scale-95 transition">🧲 自動排正</button>
+        <!-- Ultra-Compact Quick Rotate & Auto-Align Bar (always visible, ~42px) -->
+        <div class="px-2 py-1.5 md:px-2.5 md:py-2 border-b border-[var(--border)] bg-[var(--background)]/70 grid grid-cols-5 md:grid-cols-3 gap-1 md:gap-1.5 shrink-0">
+          <button data-drot="-90" class="rot-step py-1.5 md:py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium text-[11px] md:text-xs active:scale-95 transition">↺90°</button>
+          <button data-drot="90" class="rot-step py-1.5 md:py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium text-[11px] md:text-xs active:scale-95 transition">↻90°</button>
+          <button data-drot="-15" class="rot-step md:hidden py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium text-[11px] active:scale-95 transition">-15°</button>
+          <button data-drot="15" class="rot-step md:hidden py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium text-[11px] active:scale-95 transition">+15°</button>
+          <button id="btn-align-wall" class="py-1.5 md:py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium text-[11px] md:text-xs active:scale-95 transition">🧲排正</button>
         </div>
 
-        <div class="flex-1 overflow-y-auto thin-scroll p-3 space-y-3.5">
+        <!-- Expandable Details Body (collapsed by default on mobile so 85%+ of 3D screen stays visible!) -->
+        <div id="insp-body" class="hidden md:block flex-1 overflow-y-auto thin-scroll p-3 space-y-3.5">
           <!-- Finger-Spin 360° Rotation Wheel + Slider -->
           <div>
             <div class="flex justify-between items-center mb-2">
@@ -442,7 +450,7 @@
           </div>
         </div>
 
-        <div class="p-2.5 border-t border-[var(--border)] grid grid-cols-2 gap-1.5 shrink-0">
+        <div id="insp-footer" class="hidden md:grid p-2.5 border-t border-[var(--border)] grid-cols-2 gap-1.5 shrink-0">
           <button id="btn-dup-item" class="py-2 md:py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:opacity-85 font-medium">複製</button>
           <button id="btn-del-item" class="py-2 md:py-1.5 rounded-md bg-rose-600 text-white hover:bg-rose-700 font-medium">刪除</button>
         </div>
@@ -3422,17 +3430,41 @@
     return '走廊 CORRIDOR';
   }
 
+  let inspMobileExpanded = false;
+  function setInspExpanded(expanded) {
+    inspMobileExpanded = !!expanded;
+    const body = document.getElementById('insp-body');
+    const footer = document.getElementById('insp-footer');
+    const btn = document.getElementById('btn-toggle-insp-more');
+    if (body) body.classList.toggle('hidden', !inspMobileExpanded);
+    if (footer) {
+      footer.classList.toggle('hidden', !inspMobileExpanded);
+      footer.classList.toggle('grid', inspMobileExpanded);
+    }
+    if (btn) btn.textContent = inspMobileExpanded ? '▼ 收起' : '⚙ 詳細';
+  }
+  const btnToggleInspMore = document.getElementById('btn-toggle-insp-more');
+  if (btnToggleInspMore) {
+    btnToggleInspMore.addEventListener('click', () => setInspExpanded(!inspMobileExpanded));
+  }
+
   function selectItem(id) {
     state.selectedId = id;
     const insp = document.getElementById('inspector');
     const mHint = document.getElementById('mobile-hint');
     if (!id) {
       insp.classList.add('hidden');
-      if (mHint) mHint.textContent = '單指旋轉 · 雙指縮放平移 · 點選傢俬微調';
+      setInspExpanded(false);
+      if (mHint) {
+        mHint.classList.remove('hidden');
+        mHint.textContent = '單指旋轉 · 雙指縮放平移 · 點選傢俬微調';
+      }
       return;
     }
     insp.classList.remove('hidden');
-    if (mHint) mHint.textContent = '單指拖移擺位 · 雙指直接擰轉方向 · 或用下方圓盤轉動';
+    // Always open in ultra-compact mini-bar on mobile so 85%+ of 3D room stays visible!
+    setInspExpanded(false);
+    if (mHint) mHint.classList.add('hidden');
     syncInspector();
   }
 
@@ -3444,6 +3476,8 @@
     const normRot = ((Math.round(it.rot || 0) % 360) + 360) % 360;
     document.getElementById('insp-rot').value = normRot;
     document.getElementById('insp-rot-val').textContent = normRot + '°';
+    const rotPill = document.getElementById('insp-rot-pill');
+    if (rotPill) rotPill.textContent = normRot + '°';
     const dialNeedle = document.getElementById('rot-dial-needle');
     if (dialNeedle) dialNeedle.style.transform = `rotate(${normRot}deg)`;
     document.getElementById('insp-w').value = Math.round(it.w * 1000);
